@@ -45,7 +45,7 @@ animation: violentShake 0.08s infinite;
 80% { transform: translate(6px, 7px) rotate(1.4deg); }
 100% { transform: translate(0, 0) rotate(0deg); }
 }
-canvas {
+canvas#gameCanvas {
 display: block;
 width: 100%;
 height: 100%;
@@ -317,50 +317,140 @@ position: absolute;
 top: 50%;
 left: 50%;
 transform: translate(-50%, -50%);
-width: 92%;
-max-width: 460px;
-max-height: 84%;
+width: 94%;
+max-width: 480px;
+max-height: 88%;
 overflow-y: auto;
 background: #0d1017;
 border: 2px solid #ff4757;
 border-radius: 10px;
-padding: 18px;
+padding: 15px;
 z-index: 1100;
 text-align: left;
 box-shadow: 0 12px 45px rgba(0,0,0,0.95);
 }
 .modal-box h2 {
 color: #ff4757;
-font-size: 16px;
+font-size: 15px;
 margin-bottom: 10px;
 border-bottom: 1px solid #2f3542;
 padding-bottom: 6px;
+display: flex;
+justify-content: space-between;
+align-items: center;
 }
-.guide-section {
-margin-bottom: 12px;
-font-size: 12px;
-line-height: 1.45;
-color: #dfe6e9;
+/* Visual How-To-Play Tabs & Cards */
+.guide-tabs {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 5px;
+margin-bottom: 10px;
 }
-.guide-section h3 {
-color: #55efc4;
-font-size: 13px;
-margin-bottom: 4px;
+.guide-tab {
+padding: 8px 4px;
+font-size: 10px;
+background: #151a24;
+border: 1px solid #2f3542;
+color: #a4b0be;
+border-radius: 6px;
 }
-.guide-grid {
+.guide-tab.active {
+background: #10324a;
+border-color: #74b9ff;
+color: #ffffff;
+}
+.guide-panel {
+display: none;
+}
+.guide-panel.active {
+display: block;
+}
+.demo-grid {
 display: grid;
 grid-template-columns: 1fr 1fr;
-gap: 6px;
-margin-top: 6px;
+gap: 8px;
+margin-bottom: 8px;
 }
-.clue-card {
-background: #161b26;
+.demo-card {
+background: #141923;
 border: 1px solid #2f3542;
-padding: 7px;
-border-radius: 6px;
-font-size: 11px;
+border-radius: 8px;
+padding: 8px;
+text-align: center;
 }
-.clue-card b { color: #ff6b81; display: block; margin-bottom: 2px; }
+.demo-card.full-width {
+grid-column: span 2;
+}
+.demo-card canvas {
+width: 100%;
+height: 115px;
+background: #090c12;
+border: 1px solid #252b36;
+border-radius: 5px;
+display: block;
+margin-bottom: 6px;
+}
+.demo-title {
+font-size: 11px;
+font-weight: bold;
+color: #ffeaa7;
+margin-bottom: 3px;
+}
+.demo-desc {
+font-size: 10px;
+line-height: 1.35;
+color: #ced6e0;
+}
+.badge-human {
+display: inline-block;
+background: #009432;
+color: #fff;
+font-size: 9px;
+padding: 1px 5px;
+border-radius: 3px;
+margin-right: 3px;
+}
+.badge-impostor {
+display: inline-block;
+background: #c23616;
+color: #fff;
+font-size: 9px;
+padding: 1px 5px;
+border-radius: 3px;
+margin-left: 3px;
+}
+.step-row {
+display: flex;
+align-items: center;
+gap: 10px;
+background: #141923;
+border: 1px solid #2f3542;
+border-radius: 8px;
+padding: 8px 10px;
+margin-bottom: 7px;
+}
+.step-num {
+background: #ff4757;
+color: #fff;
+font-weight: bold;
+font-size: 13px;
+min-width: 26px;
+height: 26px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.step-text h4 {
+color: #55efc4;
+font-size: 11.5px;
+margin-bottom: 2px;
+}
+.step-text p {
+color: #dfe6e9;
+font-size: 10.5px;
+line-height: 1.35;
+}
 .shop-item {
 display: flex;
 justify-content: space-between;
@@ -389,12 +479,12 @@ color: #57606f;
 }
 .close-modal-btn {
 width: 100%;
-padding: 12px;
-margin-top: 8px;
+padding: 11px;
+margin-top: 6px;
 background: #1e2430;
 border-color: #ff4757;
 color: #ff6b81;
-font-size: 13px;
+font-size: 12px;
 }
 </style>
 </head>
@@ -449,29 +539,117 @@ font-size: 13px;
 <button class="howto-btn" id="btn-howto" type="button">HOW TO PLAY</button>
 </div>
 </div>
-<!-- How To Play Modal -->
+<!-- Visual Interactive How To Play Modal -->
 <div id="howto-modal" class="modal-box hidden">
-<h2>EMPLOYEE FIELD GUIDE</h2>
-<div class="guide-section">
-<h3>1. INSPECT EVERYTHING CAREFULLY</h3>
-Impostors disguise themselves carefully now. Compare their <b>PASSPORT / ID</b> (tap <b>CHECK ID</b> or tap the card on the counter) against their real face, clothes, and serial code!
+<h2>
+<span>VISUAL FIELD MANUAL</span>
+<span style="font-size: 10px; color: #55efc4;">LIVE EXAMPLES</span>
+</h2>
+<div class="guide-tabs">
+<button class="guide-tab active" data-tab="tab-goal" type="button">1. GOAL</button>
+<button class="guide-tab" data-tab="tab-id" type="button">2. ID & BODY</button>
+<button class="guide-tab" data-tab="tab-sensors" type="button">3. SENSORS</button>
+<button class="guide-tab" data-tab="tab-desks" type="button">4. DESK TIPS</button>
 </div>
-<div class="guide-section">
-<h3>2. ALL ANOMALY CLUES TO SPOT</h3>
-<div class="guide-grid">
-<div class="clue-card"><b>PASSPORT PHOTO</b>Photo has wrong hair, glasses, mole, eye color, or smile.</div>
-<div class="clue-card"><b>FAKE ID DATA</b>Expired year (<2026) or invalid serial prefix (must start with AX/BZ/CK).</div>
-<div class="clue-card"><b>NO REFLECTION</b>Missing or wrong reflection in the glass behind them.</div>
-<div class="clue-card"><b>6 FINGERS / ARMS</b>Extra finger on their hand or slightly elongated sleeves.</div>
-<div class="clue-card"><b>SUB-ZERO / EYES</b>Freezing blue body or faint red pupils on Thermal Cam.</div>
-<div class="clue-card"><b>UV / SHADOW / TWIN</b>Faint UV handprints, lagging shadow, or twin in window.</div>
+<!-- TAB 1: GOAL & WORKFLOW -->
+<div id="tab-goal" class="guide-panel active">
+<div class="demo-card full-width" style="margin-bottom: 8px;">
+<canvas id="demo-loop" width="400" height="115"></canvas>
+<div class="demo-title">SURVIVE 02:00 AM → 06:00 AM</div>
+<div class="demo-desc">Inspect each visitor before their blue timer bar runs out.</div>
+</div>
+<div class="step-row">
+<div class="step-num">1</div>
+<div class="step-text">
+<h4>INSPECT FOR ANOMALIES</h4>
+<p>Check their <b>Passport</b>, <b>Glass Reflection</b>, <b>Fingers</b>, <b>Thermal Cam</b>, and <b>UV Light</b>.</p>
 </div>
 </div>
-<div class="guide-section">
-<h3>3. COUNTER TIPS</h3>
-Tap the reflection glass to wipe away fog. Turn on <b>RADIO</b> to slow visitor timers and restore Sanity.
+<div class="step-row">
+<div class="step-num" style="background:#2e86de;">2</div>
+<div class="step-text">
+<h4>IF HUMAN → TAP [ SERVE ORDER ]</h4>
+<p>Earns cash + tips and restores Sanity. Never lock out an innocent human!</p>
 </div>
-<button class="close-modal-btn" id="btn-close-howto" type="button">BACK TO DESK</button>
+</div>
+<div class="step-row">
+<div class="step-num" style="background:#c23616;">3</div>
+<div class="step-text">
+<h4>IF IMPOSTOR → TAP [ SLAM GATE ]</h4>
+<p>Blocks the breach and pays a security bounty. If fingers catch the gate, mash <b>SLAM GATE</b>!</p>
+</div>
+</div>
+</div>
+<!-- TAB 2: PASSPORT & BODY CLUES -->
+<div id="tab-id" class="guide-panel">
+<div class="demo-grid">
+<div class="demo-card">
+<canvas id="demo-passport" width="200" height="115"></canvas>
+<div class="demo-title">PASSPORT MISMATCH</div>
+<div class="demo-desc">Compare photo vs. real face (glasses, hair, mole, smile) + check Prefix (<b>AX/BZ/CK</b>) & Year (<b>≥2026</b>).</div>
+</div>
+<div class="demo-card">
+<canvas id="demo-fingers" width="200" height="115"></canvas>
+<div class="demo-title">5 vs. 6 FINGERS</div>
+<div class="demo-desc"><span class="badge-human">5 = OK</span> <span class="badge-impostor">6 = FAKE</span>
+Count the fingers resting on the desk edge!</div>
+</div>
+<div class="demo-card">
+<canvas id="demo-reflection" width="200" height="115"></canvas>
+<div class="demo-title">GLASS REFLECTION</div>
+<div class="demo-desc">Humans cast a faint reflection in the left glass. Impostors have <b>none</b>!</div>
+</div>
+<div class="demo-card">
+<canvas id="demo-twitch" width="200" height="115"></canvas>
+<div class="demo-title">TWITCH / LONG ARMS</div>
+<div class="demo-desc">Watch for sudden neck snaps, sleeves hanging past the hips, or lagging floor shadows.</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: THERMAL & UV SENSORS -->
+<div id="tab-sensors" class="guide-panel">
+<div class="demo-grid">
+<div class="demo-card">
+<canvas id="demo-thermal" width="200" height="115"></canvas>
+<div class="demo-title">[ THERMAL ] CAM</div>
+<div class="demo-desc"><span class="badge-human">ORANGE = OK</span> <span class="badge-impostor">BLUE / RED EYES</span>
+Detects sub-zero cold bodies & glowing crimson pupils.</div>
+</div>
+<div class="demo-card">
+<canvas id="demo-uv" width="200" height="115"></canvas>
+<div class="demo-title">[ UV LIGHT ]</div>
+<div class="demo-desc">Reveals hidden glowing handprints smeared across an impostor's shirt.</div>
+</div>
+<div class="demo-card full-width">
+<canvas id="demo-twin" width="400" height="115"></canvas>
+<div class="demo-title">WINDOW DOPPELGÄNGER & UNNATURAL ORDERS</div>
+<div class="demo-desc">Watch the right window for a twin staring in, or weird speech requests like <i>"YOUR PULSE"</i> or <i>"STATIC SOUP"</i>.</div>
+</div>
+</div>
+</div>
+<!-- TAB 4: DESK ACTIONS & SURVIVAL -->
+<div id="tab-desks" class="guide-panel">
+<div class="demo-grid">
+<div class="demo-card">
+<canvas id="demo-wipe" width="200" height="115"></canvas>
+<div class="demo-title">TAP GLASS / DESK</div>
+<div class="demo-desc">Tap foggy glass to wipe it clean, or tap frost handprints off your desk.</div>
+</div>
+<div class="demo-card">
+<canvas id="demo-radio" width="200" height="115"></canvas>
+<div class="demo-title">[ RADIO ] & [ SHOP ]</div>
+<div class="demo-desc"><b>RADIO</b> slows visitor timers & heals Sanity. <b>SHOP</b> buys Defroster, Espresso & Generator.</div>
+</div>
+</div>
+<div class="step-row">
+<div class="step-num" style="background:#009432;">$</div>
+<div class="step-text">
+<h4>BONUS TIP TRICK</h4>
+<p>Tap the counter while serving a verified human to collect an extra <b>+$1 tip</b>!</p>
+</div>
+</div>
+</div>
+<button class="close-modal-btn" id="btn-close-howto" type="button">GOT IT — BACK TO DESK</button>
 </div>
 <!-- Upgrade Shop Modal -->
 <div id="shop-modal" class="modal-box hidden">
@@ -594,8 +772,8 @@ function sfxPaper() {
 playTone(520, 'triangle', 0.06, 0.06);
 }
 // Difficulty & Background Theme Selection
-var difficulty = 'BALANCED'; // BALANCED, DREAD, NIGHTMARE, TERRIFYING
-var bgTheme = 'STORE'; // STORE, SUBWAY, GAS, HOSPITAL
+var difficulty = 'BALANCED';
+var bgTheme = 'STORE';
 var MODE_INFO = {
 BALANCED: 'BALANCED: CHECK PASSPORTS, REFLECTIONS & SUBTLE CLUES',
 DREAD: 'DREAD: FORGED IDS, WINDOW TWINS & SHUTTER GRABS',
@@ -658,7 +836,7 @@ var streak = 0;
 var totalServed = 0;
 var totalBlocked = 0;
 var coldTouchCount = 0;
-var viewMode = 'NORMAL'; // NORMAL, CCTV, UV
+var viewMode = 'NORMAL';
 var inspectingId = false;
 var radioOn = false;
 var radioBeatTimer = 0;
@@ -714,18 +892,18 @@ var LAST_NAMES = ['CHEN', 'MILLER', 'PARK', 'SATO', 'ROSS', 'VANCE', 'KUMAR', 'S
 var VALID_PREFIXES = ['AX', 'BZ', 'CK'];
 var FAKE_PREFIXES = ['XX', '00', 'ZZ', 'ER'];
 var ANOMALY_TYPES = [
-'ID_FACE_DIFF',     // Passport photo differs slightly (hair, glasses, mole, mouth, eyes)
-'ID_DATA_FAKE',     // Expired year or invalid ID serial prefix
-'NO_REFLECTION',    // Missing or mismatched reflection in glass
-'SIX_FINGERS',      // Subtle extra finger on hand resting on counter
-'COLD_THERMAL',     // Sub-zero blue body on Thermal
-'GLOWING_EYES',     // Subtle red glow in eyes on Thermal
-'UV_PRINTS',        // Faint UV handprints under UV light
-'TWITCH_HEAD',      // Subtle periodic micro-twitch
-'LONG_ARMS',        // Slightly too-long sleeves/arms
-'SHADOW_LAG',       // Floor shadow moves out of sync
-'WEIRD_ORDER',      // Uncanny request
-'WINDOW_TWIN'       // Doppelgänger peering through window
+'ID_FACE_DIFF',
+'ID_DATA_FAKE',
+'NO_REFLECTION',
+'SIX_FINGERS',
+'COLD_THERMAL',
+'GLOWING_EYES',
+'UV_PRINTS',
+'TWITCH_HEAD',
+'LONG_ARMS',
+'SHADOW_LAG',
+'WEIRD_ORDER',
+'WINDOW_TWIN'
 ];
 function triggerFlash(msg, color) {
 flashMessage = msg;
@@ -755,21 +933,16 @@ skinTone: realApp.skinTone
 };
 var diffType = Math.floor(Math.random() * 5);
 if (diffType === 0) {
-// Different hair style
 var otherStyles = HAIR_STYLES.filter(function(s) { return s !== realApp.hairStyle; });
 photoApp.hairStyle = otherStyles[Math.floor(Math.random() * otherStyles.length)];
 } else if (diffType === 1) {
-// Glasses mismatch
 photoApp.glasses = !realApp.glasses;
 } else if (diffType === 2) {
-// Facial mole mismatch
 photoApp.mole = !realApp.mole;
 } else if (diffType === 3) {
-// Different hair color
 var otherColors = HAIR_COLORS.filter(function(c) { return c !== realApp.hairColor; });
 photoApp.hairColor = otherColors[Math.floor(Math.random() * otherColors.length)];
 } else {
-// Expression / eye color mismatch
 photoApp.mouthType = (realApp.mouthType === 'SMILE') ? 'FROWN' : 'SMILE';
 }
 return photoApp;
@@ -779,13 +952,13 @@ var fname = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
 var lname = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
 var prefix = VALID_PREFIXES[Math.floor(Math.random() * VALID_PREFIXES.length)];
 var num = Math.floor(1000 + Math.random() * 9000);
-var expYear = 2027 + Math.floor(Math.random() * 4); // Valid: 2027-2030
+var expYear = 2027 + Math.floor(Math.random() * 4);
 var photoApp = realApp;
 if (anomalyType === 'ID_FACE_DIFF') {
 photoApp = cloneAppearanceWithDiff(realApp);
 } else if (anomalyType === 'ID_DATA_FAKE') {
 if (Math.random() < 0.5) {
-expYear = 2021 + Math.floor(Math.random() * 4); // Expired: 2021-2024
+expYear = 2021 + Math.floor(Math.random() * 4);
 } else {
 prefix = FAKE_PREFIXES[Math.floor(Math.random() * FAKE_PREFIXES.length)];
 }
@@ -865,10 +1038,8 @@ var orderText = (anomalyType === 'WEIRD_ORDER')
 ? WEIRD_ORDERS[Math.floor(Math.random() * WEIRD_ORDERS.length)]
 : themeOrders[Math.floor(Math.random() * themeOrders.length)];
 var appearance = createAppearance();
-// Always provide a passport if the anomaly is ID-related, otherwise ~70% of visitors carry one
 var hasPassport = (anomalyType === 'ID_FACE_DIFF' || anomalyType === 'ID_DATA_FAKE') ? true : (Math.random() < 0.72);
 var passport = hasPassport ? generatePassport(appearance, anomalyType) : null;
-// Generous inspection timers so you have time to check passport + sensors
 var basePatience = (difficulty === 'TERRIFYING') ? 19.0
 : (difficulty === 'NIGHTMARE' ? 20.5
 : (difficulty === 'DREAD' ? 22.0 : 24.5));
@@ -1198,6 +1369,26 @@ el.addEventListener('touchstart', trigger, { passive: false });
 el.addEventListener('pointerdown', trigger);
 el.addEventListener('click', trigger);
 }
+// Guide Tab Switching
+var guideTabs = document.querySelectorAll('.guide-tab');
+var guidePanels = document.querySelectorAll('.guide-panel');
+for (var gt = 0; gt < guideTabs.length; gt++) {
+(function(tabBtn) {
+bindTap(tabBtn, function() {
+var targetId = tabBtn.getAttribute('data-tab');
+for (var i = 0; i < guideTabs.length; i++) {
+guideTabs[i].classList.remove('active');
+}
+for (var j = 0; j < guidePanels.length; j++) {
+guidePanels[j].classList.remove('active');
+}
+tabBtn.classList.add('active');
+var panel = document.getElementById(targetId);
+if (panel) panel.classList.add('active');
+sfxClick();
+});
+})(guideTabs[gt]);
+}
 var bgBtns = document.querySelectorAll('.bg-btn');
 for (var b = 0; b < bgBtns.length; b++) {
 (function(btn) {
@@ -1227,15 +1418,12 @@ sfxClick();
 }
 bindTap(canvas, function() {
 if (state !== 'PLAYING' || coldTouchTimer > 0.5) return;
-// Close passport overlay if open
 if (inspectingId) {
 inspectingId = false;
 updateToolButtons();
 sfxPaper();
 return;
 }
-// Tap the passport lying on the counter to inspect it!
-var counterY = H * 0.66;
 if (customer && customer.state === 'WAITING' && customer.passport) {
 inspectingId = true;
 updateToolButtons();
@@ -1352,7 +1540,6 @@ spawnCustomer();
 } else {
 customer.swayPhase += dt * 2.5;
 if (customer.anomalyType === 'SHADOW_LAG') {
-// Subtle 1.3s shadow delay (requires watching closely!)
 customer.shadowPhase += (customer.swayPhase - 1.35 - customer.shadowPhase) * dt * 2.6;
 } else {
 customer.shadowPhase = customer.swayPhase;
@@ -1366,7 +1553,6 @@ updateToolButtons();
 }
 } else if (customer.state === 'WAITING') {
 if (shutterStruggle <= 0) {
-// Reading passport slows timer slightly so you aren't rushed
 var drainRate = radioOn ? 0.65 : (inspectingId ? 0.80 : 1.0);
 customer.patience -= dt * drainRate;
 }
@@ -1426,112 +1612,115 @@ streakEl.textContent = 'STREAK: ' + streak;
 sanityBar.style.width = Math.max(0, focus) + '%';
 sanityBar.style.background = focus > 55 ? '#55efc4' : focus > 28 ? '#ffeaa7' : '#ff4757';
 }
-function drawRoundedRect(x, y, w, h, r) {
-ctx.beginPath();
-if (ctx.roundRect) {
-ctx.roundRect(x, y, w, h, r);
+function drawRoundedRectTo(targetCtx, x, y, w, h, r) {
+targetCtx.beginPath();
+if (targetCtx.roundRect) {
+targetCtx.roundRect(x, y, w, h, r);
 } else {
-ctx.rect(x, y, w, h);
+targetCtx.rect(x, y, w, h);
 }
+}
+function drawRoundedRect(x, y, w, h, r) {
+drawRoundedRectTo(ctx, x, y, w, h, r);
+}
+function drawHandprintTo(targetCtx, hx, hy, alpha, color) {
+targetCtx.save();
+targetCtx.globalAlpha = alpha;
+targetCtx.fillStyle = color;
+targetCtx.beginPath();
+targetCtx.ellipse(hx, hy, 9, 11, 0, 0, Math.PI * 2);
+targetCtx.fill();
+for (var f = -2; f <= 2; f++) {
+targetCtx.beginPath();
+targetCtx.ellipse(hx + f * 4.5, hy - 14 + Math.abs(f) * 1.5, 2.2, 6, f * 0.12, 0, Math.PI * 2);
+targetCtx.fill();
+}
+targetCtx.restore();
 }
 function drawHandprint(hx, hy, alpha, color) {
-ctx.save();
-ctx.globalAlpha = alpha;
-ctx.fillStyle = color;
-ctx.beginPath();
-ctx.ellipse(hx, hy, 9, 11, 0, 0, Math.PI * 2);
-ctx.fill();
-for (var f = -2; f <= 2; f++) {
-ctx.beginPath();
-ctx.ellipse(hx + f * 4.5, hy - 14 + Math.abs(f) * 1.5, 2.2, 6, f * 0.12, 0, Math.PI * 2);
-ctx.fill();
+drawHandprintTo(ctx, hx, hy, alpha, color);
 }
-ctx.restore();
-}
-function drawFaceDetails(app, isThermal, isUv, isAnomaly, showGlowEyes, isPhoto) {
+function drawFaceDetailsTo(targetCtx, app, isThermal, isUv, isAnomaly, showGlowEyes, isPhoto) {
 var skin = isThermal ? '#ffeaa7' : (isUv ? '#6c5ce7' : app.skinTone);
-ctx.fillStyle = skin;
-ctx.beginPath();
-ctx.arc(0, 0, 23, 0, Math.PI * 2);
-ctx.fill();
-// Hair rendering (matched against Passport Photo!)
+targetCtx.fillStyle = skin;
+targetCtx.beginPath();
+targetCtx.arc(0, 0, 23, 0, Math.PI * 2);
+targetCtx.fill();
 if (app.hairStyle !== 'BALD') {
-ctx.fillStyle = isThermal ? '#ff9f43' : (isUv ? '#2c1454' : app.hairColor);
+targetCtx.fillStyle = isThermal ? '#ff9f43' : (isUv ? '#2c1454' : app.hairColor);
 if (app.hairStyle === 'SHORT') {
-ctx.beginPath();
-ctx.arc(0, -4, 23.5, Math.PI, Math.PI * 2);
-ctx.fill();
+targetCtx.beginPath();
+targetCtx.arc(0, -4, 23.5, Math.PI, Math.PI * 2);
+targetCtx.fill();
 } else if (app.hairStyle === 'PARTED') {
-ctx.beginPath();
-ctx.arc(0, -3, 24, Math.PI * 0.92, Math.PI * 2.08);
-ctx.fill();
-ctx.beginPath();
-ctx.moveTo(-20, -10);
-ctx.lineTo(4, -22);
-ctx.lineTo(18, -8);
-ctx.fill();
+targetCtx.beginPath();
+targetCtx.arc(0, -3, 24, Math.PI * 0.92, Math.PI * 2.08);
+targetCtx.fill();
+targetCtx.beginPath();
+targetCtx.moveTo(-20, -10);
+targetCtx.lineTo(4, -22);
+targetCtx.lineTo(18, -8);
+targetCtx.fill();
 } else if (app.hairStyle === 'SPIKY') {
 for (var sp = -16; sp <= 16; sp += 8) {
-ctx.beginPath();
-ctx.moveTo(sp - 5, -16);
-ctx.lineTo(sp, -31);
-ctx.lineTo(sp + 5, -16);
-ctx.closePath();
-ctx.fill();
+targetCtx.beginPath();
+targetCtx.moveTo(sp - 5, -16);
+targetCtx.lineTo(sp, -31);
+targetCtx.lineTo(sp + 5, -16);
+targetCtx.closePath();
+targetCtx.fill();
 }
 } else if (app.hairStyle === 'CURLY') {
 for (var cr = -18; cr <= 18; cr += 9) {
-ctx.beginPath();
-ctx.arc(cr, -19 + Math.abs(cr) * 0.25, 7, 0, Math.PI * 2);
-ctx.fill();
+targetCtx.beginPath();
+targetCtx.arc(cr, -19 + Math.abs(cr) * 0.25, 7, 0, Math.PI * 2);
+targetCtx.fill();
 }
 }
 }
-// Eyes
 if (!isPhoto && isThermal && showGlowEyes) {
-// Subtler crimson tint instead of huge neon laser eyes
-ctx.fillStyle = '#c23616';
-ctx.shadowColor = '#ff002b';
-ctx.shadowBlur = 6;
+targetCtx.fillStyle = '#c23616';
+targetCtx.shadowColor = '#ff002b';
+targetCtx.shadowBlur = 6;
 } else {
-ctx.fillStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : app.eyeColor);
+targetCtx.fillStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : app.eyeColor);
 }
-ctx.beginPath();
-ctx.arc(-8, -2, 3.2, 0, Math.PI * 2);
-ctx.arc(8, -2, 3.2, 0, Math.PI * 2);
-ctx.fill();
-ctx.shadowBlur = 0;
-// Glasses (matched against Passport Photo!)
+targetCtx.beginPath();
+targetCtx.arc(-8, -2, 3.2, 0, Math.PI * 2);
+targetCtx.arc(8, -2, 3.2, 0, Math.PI * 2);
+targetCtx.fill();
+targetCtx.shadowBlur = 0;
 if (app.glasses) {
-ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#dcd6ff' : '#2f3542');
-ctx.lineWidth = 1.8;
-ctx.strokeRect(-14, -7, 11, 9);
-ctx.strokeRect(3, -7, 11, 9);
-ctx.beginPath();
-ctx.moveTo(-3, -3);
-ctx.lineTo(3, -3);
-ctx.stroke();
+targetCtx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#dcd6ff' : '#2f3542');
+targetCtx.lineWidth = 1.8;
+targetCtx.strokeRect(-14, -7, 11, 9);
+targetCtx.strokeRect(3, -7, 11, 9);
+targetCtx.beginPath();
+targetCtx.moveTo(-3, -3);
+targetCtx.lineTo(3, -3);
+targetCtx.stroke();
 }
-// Facial Mole (matched against Passport Photo!)
 if (app.mole) {
-ctx.fillStyle = isThermal ? '#d63031' : '#2f3542';
-ctx.beginPath();
-ctx.arc(11, 8, 1.8, 0, Math.PI * 2);
-ctx.fill();
+targetCtx.fillStyle = isThermal ? '#d63031' : '#2f3542';
+targetCtx.beginPath();
+targetCtx.arc(11, 8, 1.8, 0, Math.PI * 2);
+targetCtx.fill();
 }
-// Mouth
-ctx.strokeStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#1e272e');
-ctx.lineWidth = 2.0;
-ctx.beginPath();
+targetCtx.strokeStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#1e272e');
+targetCtx.lineWidth = 2.0;
+targetCtx.beginPath();
 if (app.mouthType === 'SMILE') {
-ctx.arc(0, 5, 5.5, 0.2, Math.PI - 0.2);
+targetCtx.arc(0, 5, 5.5, 0.2, Math.PI - 0.2);
 } else if (app.mouthType === 'FROWN') {
-ctx.arc(0, 11, 5.5, Math.PI + 0.2, Math.PI * 2 - 0.2);
+targetCtx.arc(0, 11, 5.5, Math.PI + 0.2, Math.PI * 2 - 0.2);
 } else {
-ctx.moveTo(-5, 8);
-ctx.lineTo(5, 8);
+targetCtx.moveTo(-5, 8);
+targetCtx.lineTo(5, 8);
 }
-ctx.stroke();
+targetCtx.stroke();
+}
+function drawFaceDetails(app, isThermal, isUv, isAnomaly, showGlowEyes, isPhoto) {
+drawFaceDetailsTo(ctx, app, isThermal, isUv, isAnomaly, showGlowEyes, isPhoto);
 }
 function drawTrueHorrorFace(cx, cy, scale) {
 ctx.save();
@@ -1602,12 +1791,10 @@ ctx.globalAlpha = 0.30 * (1 - coolerFog);
 ctx.fillStyle = bodyColor;
 drawRoundedRect(-28, -135, 56, 95, 14);
 ctx.fill();
-// Subtler UV handprints (lower opacity so you actually need UV Light to see them)
 if (isUv && charObj.anomalyType === 'UV_PRINTS' && !isReflection) {
 drawHandprint(-7, -95, 0.52, '#ff4757');
 drawHandprint(11, -74, 0.48, '#00cec9');
 }
-// Subtler elongated arms (106px vs normal 78px instead of cartoonishly huge)
 var armLen = (charObj.anomalyType === 'LONG_ARMS') ? 106 : 78;
 ctx.strokeStyle = bodyColor;
 ctx.lineWidth = 13;
@@ -1623,7 +1810,6 @@ ctx.stroke();
 ctx.save();
 ctx.translate(0, -158);
 if (charObj.anomalyType === 'TWITCH_HEAD') {
-// Subtler, less frequent micro-twitch
 var tilt = Math.sin(performance.now() * 0.014) > 0.84 ? 0.38 : 0;
 ctx.rotate(tilt);
 }
@@ -1643,28 +1829,23 @@ var ph = 185;
 var px = (W - pw) * 0.5;
 var py = H * 0.24;
 ctx.save();
-// Dim backdrop slightly
 ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
 ctx.fillRect(0, 0, W, H);
-// Passport Booklet Card
 ctx.fillStyle = '#eccc68';
 ctx.strokeStyle = '#ffa502';
 ctx.lineWidth = 3;
 drawRoundedRect(px, py, pw, ph, 10);
 ctx.fill();
 ctx.stroke();
-// Inner cream page
 ctx.fillStyle = '#f5f6fa';
 drawRoundedRect(px + 8, py + 8, pw - 16, ph - 16, 7);
 ctx.fill();
-// Header band
 ctx.fillStyle = '#192a56';
 ctx.fillRect(px + 8, py + 8, pw - 16, 26);
 ctx.fillStyle = '#ffffff';
 ctx.font = 'bold 11px Courier New';
 ctx.textAlign = 'left';
 ctx.fillText('TRANSIT PASSPORT // ID CHECK', px + 16, py + 25);
-// Photo frame on left
 var photoX = px + 18;
 var photoY = py + 44;
 var photoW = 76;
@@ -1674,12 +1855,10 @@ ctx.fillRect(photoX, photoY, photoW, photoH);
 ctx.strokeStyle = '#7f8fa6';
 ctx.lineWidth = 1.5;
 ctx.strokeRect(photoX, photoY, photoW, photoH);
-// Draw Photo Portrait inside clipped frame
 ctx.save();
 ctx.beginPath();
 ctx.rect(photoX, photoY, photoW, photoH);
 ctx.clip();
-// Shirt shoulders in photo
 ctx.fillStyle = customer ? customer.shirt : '#2f3542';
 drawRoundedRect(photoX + 12, photoY + 62, 52, 40, 10);
 ctx.fill();
@@ -1687,7 +1866,6 @@ ctx.translate(photoX + photoW * 0.5, photoY + 40);
 ctx.scale(0.95, 0.95);
 drawFaceDetails(passObj.photoApp, false, false, false, false, true);
 ctx.restore();
-// Text Fields on Right
 var tx = photoX + photoW + 14;
 ctx.fillStyle = '#2f3542';
 ctx.font = 'bold 10px Courier New';
@@ -1707,7 +1885,6 @@ ctx.fillText('EXPIRES:', tx, py + 124);
 ctx.font = 'bold 12px Courier New';
 ctx.fillStyle = '#192a56';
 ctx.fillText(passObj.expiry, tx, py + 138);
-// Subtle verification rule reminder at bottom of card
 ctx.fillStyle = '#57606f';
 ctx.font = 'bold 9.5px Courier New';
 ctx.textAlign = 'center';
@@ -1790,7 +1967,6 @@ ctx.translate(wobble, 0);
 ctx.fillStyle = isThermal ? '#071c19' : (isUv ? '#0d061a' : theme.wall);
 ctx.fillRect(-40, -40, W + 80, H + 80);
 var counterY = isMenuScene ? H * 0.50 : H * 0.66;
-// Reflection Glass
 var coolerX = W * 0.1;
 var coolerY = isMenuScene ? H * 0.13 : H * 0.20;
 var coolerW = W * 0.36;
@@ -1819,7 +1995,6 @@ ctx.textAlign = 'center';
 ctx.fillText('TAP TO WIPE GLASS', coolerX + coolerW / 2, coolerY + coolerH / 2);
 }
 }
-// Window
 var winX = W * 0.56;
 var winY = coolerY;
 var winW = W * 0.34;
@@ -1846,7 +2021,6 @@ ctx.clip();
 drawCharacter(winX + winW * 0.52, winY + winH + 55, 0.72, false, activeMode, activeChar);
 ctx.restore();
 }
-// Neon Sign
 ctx.strokeStyle = isUv ? '#a29bfe' : theme.signColor;
 ctx.lineWidth = 2;
 ctx.strokeRect(winX + 10, winY + 12, 68, 22);
@@ -1854,7 +2028,6 @@ ctx.fillStyle = isUv ? '#dcd6ff' : theme.signColor;
 ctx.font = 'bold 10.5px Courier New';
 ctx.textAlign = 'center';
 ctx.fillText(theme.signText, winX + 44, winY + 27);
-// Visitor
 if (activeChar && state !== 'DYING') {
 drawCharacter(W * activeChar.x, counterY + 16, activeChar.heightScale, false, activeMode, activeChar);
 if (!isMenuScene && activeChar.state === 'WAITING' && shutterY < 0.3) {
@@ -1875,7 +2048,6 @@ ctx.fillStyle = pRatio > 0.35 ? '#74b9ff' : '#ff4757';
 ctx.fillRect(bx - 70, by + 1, 140 * pRatio, 3);
 }
 }
-// Security Shutter
 if (!isMenuScene && shutterY > 0.01) {
 var sHeight = counterY * shutterY;
 ctx.fillStyle = upgrades.reinforcedGate.bought ? '#1e272e' : '#2f3542';
@@ -1899,12 +2071,10 @@ ctx.fill();
 }
 }
 }
-// Front Counter / Desk
 ctx.fillStyle = isThermal ? '#0b2622' : (isUv ? '#140b26' : theme.counterBody);
 ctx.fillRect(-40, counterY, W + 80, H - counterY + 80);
 ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : theme.counterTop);
 ctx.fillRect(-40, counterY, W + 80, 8);
-// Visitor's Hand resting on the counter (Subtle 5 vs 6 fingers check!)
 if (!isMenuScene && activeChar && activeChar.state === 'WAITING' && shutterY < 0.3 && state !== 'DYING') {
 var hx = W * activeChar.x - 36;
 var hy = counterY + 2;
@@ -1915,7 +2085,6 @@ drawRoundedRect(hx + fn * 5.2, hy - 3, 4.2, 11, 2);
 ctx.fill();
 }
 }
-// Passport Booklet sitting on the counter
 if (!isMenuScene && activeChar && activeChar.state === 'WAITING' && activeChar.passport && shutterY < 0.3 && state !== 'DYING') {
 var cardX = W * 0.44;
 var cardY = counterY + 18;
@@ -1951,7 +2120,6 @@ for (var lm = 0; lm < lingeringMarks.length; lm++) {
 drawHandprint(lingeringMarks[lm].x, counterY + 34, lingeringMarks[lm].alpha, isUv ? '#00cec9' : '#74b9ff');
 }
 }
-// Register
 ctx.fillStyle = isThermal ? '#103832' : '#2f3542';
 ctx.fillRect(W * 0.72, counterY - 36, 66, 36);
 ctx.fillStyle = '#55efc4';
@@ -2000,7 +2168,6 @@ ctx.font = 'bold 13px Courier New';
 ctx.textAlign = 'left';
 ctx.fillText('● UV BLACKLIGHT', 14, 62);
 }
-// Passport Zoomed-In Inspection Overlay
 if (!isMenuScene && inspectingId && activeChar && activeChar.passport && state !== 'DYING') {
 drawPassportModal(activeChar.passport);
 }
@@ -2011,7 +2178,6 @@ ctx.textAlign = 'center';
 ctx.fillText(flashMessage, W / 2, H * 0.16);
 }
 ctx.restore();
-// Violent Death Overlay
 if (state === 'DYING') {
 var darkAlpha = Math.min(0.75, deathTimer * 0.45);
 ctx.fillStyle = 'rgba(25, 0, 4, ' + darkAlpha + ')';
@@ -2057,6 +2223,333 @@ ctx.restore();
 }
 }
 }
+// Animated Mini-Canvases for How To Play Modal
+var demoCanvases = {
+loop: document.getElementById('demo-loop'),
+passport: document.getElementById('demo-passport'),
+fingers: document.getElementById('demo-fingers'),
+reflection: document.getElementById('demo-reflection'),
+twitch: document.getElementById('demo-twitch'),
+thermal: document.getElementById('demo-thermal'),
+uv: document.getElementById('demo-uv'),
+twin: document.getElementById('demo-twin'),
+wipe: document.getElementById('demo-wipe'),
+radio: document.getElementById('demo-radio')
+};
+var demoAppReal = {
+hairStyle: 'SPIKY',
+hairColor: '#1e272e',
+glasses: true,
+mole: false,
+eyeColor: '#1e272e',
+mouthType: 'SMILE',
+skinTone: '#f5f6fa'
+};
+var demoAppFake = {
+hairStyle: 'PARTED',
+hairColor: '#b33939',
+glasses: false,
+mole: true,
+eyeColor: '#1e272e',
+mouthType: 'FROWN',
+skinTone: '#f5f6fa'
+};
+function renderHowToAnimations(now) {
+if (howtoModal.classList.contains('hidden')) return;
+var t = now * 0.001;
+// 1. Goal Loop Demo
+if (demoCanvases.loop) {
+var c = demoCanvases.loop.getContext('2d');
+c.clearRect(0, 0, 400, 115);
+c.fillStyle = '#0c1018';
+c.fillRect(0, 0, 400, 115);
+// Clock progress bar
+var prog = (t * 0.25) % 1;
+c.fillStyle = '#1e272e';
+c.fillRect(30, 18, 340, 12);
+c.fillStyle = '#55efc4';
+c.fillRect(30, 18, 340 * prog, 12);
+c.fillStyle = '#ff6b81';
+c.font = 'bold 11px Courier New';
+c.textAlign = 'left';
+c.fillText('02:00 AM', 30, 44);
+c.textAlign = 'right';
+c.fillStyle = '#55efc4';
+c.fillText('06:00 AM (WIN)', 370, 44);
+// Two action boxes
+var pulse = Math.sin(t * 4) > 0;
+c.strokeStyle = pulse ? '#74b9ff' : '#2f3542';
+c.lineWidth = 2;
+c.strokeRect(30, 58, 155, 42);
+c.fillStyle = '#74b9ff';
+c.textAlign = 'center';
+c.font = 'bold 11px Courier New';
+c.fillText('HUMAN VISITOR', 107, 76);
+c.fillStyle = '#55efc4';
+c.fillText('[ SERVE ORDER ]', 107, 92);
+c.strokeStyle = !pulse ? '#ff4757' : '#2f3542';
+c.strokeRect(215, 58, 155, 42);
+c.fillStyle = '#ff6b81';
+c.fillText('IMPOSTOR CLUE', 292, 76);
+c.fillStyle = '#ff4757';
+c.fillText('[ SLAM GATE ]', 292, 92);
+}
+// 2. Passport Demo
+if (demoCanvases.passport) {
+var c = demoCanvases.passport.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+// Left: Real face
+c.save();
+c.translate(46, 56);
+c.scale(1.15, 1.15);
+drawFaceDetailsTo(c, demoAppReal, false, false, false, false, false);
+c.restore();
+c.fillStyle = '#55efc4';
+c.font = 'bold 9px Courier New';
+c.textAlign = 'center';
+c.fillText('VISITOR', 46, 102);
+// Right: Fake ID Card
+c.fillStyle = '#eccc68';
+drawRoundedRectTo(c, 92, 12, 98, 92, 5);
+c.fill();
+c.fillStyle = '#f5f6fa';
+drawRoundedRectTo(c, 96, 16, 90, 84, 4);
+c.fill();
+c.save();
+c.translate(122, 50);
+c.scale(0.68, 0.68);
+drawFaceDetailsTo(c, demoAppFake, false, false, false, false, true);
+c.restore();
+// Blinking red alert ring on mismatch
+if (Math.sin(t * 5) > 0) {
+c.strokeStyle = '#ff002b';
+c.lineWidth = 2;
+c.strokeRect(102, 24, 40, 48);
+}
+c.fillStyle = '#c23616';
+c.font = 'bold 9px Courier New';
+c.textAlign = 'left';
+c.fillText('XX-99', 147, 42);
+c.fillText('2022!', 147, 56);
+c.fillStyle = '#192a56';
+c.fillText('MISMATCH', 102, 88);
+}
+// 3. 5 vs 6 Fingers Demo
+if (demoCanvases.fingers) {
+var c = demoCanvases.fingers.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+// Desk surface
+c.fillStyle = '#1a202c';
+c.fillRect(0, 56, 200, 59);
+c.fillStyle = '#3d4452';
+c.fillRect(0, 56, 200, 6);
+// Left hand: 5 fingers
+c.fillStyle = '#f7d794';
+for (var f1 = 0; f1 < 5; f1++) {
+drawRoundedRectTo(c, 22 + f1 * 10, 48, 7, 22, 3);
+c.fill();
+}
+c.fillStyle = '#55efc4';
+c.font = 'bold 10px Courier New';
+c.textAlign = 'center';
+c.fillText('5 FINGERS (OK)', 48, 92);
+// Right hand: 6 fingers
+c.fillStyle = '#f7d794';
+for (var f2 = 0; f2 < 6; f2++) {
+drawRoundedRectTo(c, 112 + f2 * 9, 48, 6.5, 22, 3);
+c.fill();
+}
+if (Math.sin(t * 6) > 0) {
+c.strokeStyle = '#ff002b';
+c.lineWidth = 2;
+c.strokeRect(154, 45, 11, 28);
+}
+c.fillStyle = '#ff6b81';
+c.fillText('6 FINGERS!', 142, 92);
+}
+// 4. Reflection Demo
+if (demoCanvases.reflection) {
+var c = demoCanvases.reflection.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+// Glass panel on left
+c.fillStyle = '#17274a';
+c.fillRect(14, 12, 72, 85);
+c.strokeStyle = '#34495e';
+c.lineWidth = 2;
+c.strokeRect(14, 12, 72, 85);
+// Visitor on right
+var sway = Math.sin(t * 3) * 3;
+c.save();
+c.translate(142 + sway, 65);
+c.scale(0.95, 0.95);
+drawFaceDetailsTo(c, demoAppReal, false, false, false, false, false);
+c.restore();
+// Blinking missing reflection question mark
+c.fillStyle = Math.sin(t * 4) > 0 ? '#ff6b81' : '#74b9ff';
+c.font = 'bold 24px Courier New';
+c.textAlign = 'center';
+c.fillText('?', 50, 62);
+c.font = 'bold 9px Courier New';
+c.fillText('EMPTY GLASS!', 50, 86);
+}
+// 5. Twitch / Long Arms Demo
+if (demoCanvases.twitch) {
+var c = demoCanvases.twitch.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+// Torso
+c.fillStyle = '#3c40c6';
+drawRoundedRectTo(c, 82, 46, 36, 48, 8);
+c.fill();
+// Elongated arms stretching down
+var stretch = 34 + Math.abs(Math.sin(t * 2.5)) * 22;
+c.strokeStyle = '#3c40c6';
+c.lineWidth = 8;
+c.lineCap = 'round';
+c.beginPath();
+c.moveTo(82, 52);
+c.lineTo(74, 52 + stretch);
+c.moveTo(118, 52);
+c.lineTo(126, 52 + stretch);
+c.stroke();
+// Twitching head
+c.save();
+c.translate(100, 28);
+c.rotate(Math.sin(t * 10) > 0.75 ? 0.42 : 0);
+c.scale(0.75, 0.75);
+drawFaceDetailsTo(c, demoAppReal, false, false, false, false, false);
+c.restore();
+}
+// 6. Thermal Demo
+if (demoCanvases.thermal) {
+var c = demoCanvases.thermal.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+c.fillStyle = '#071c19';
+c.fillRect(0, 0, 200, 115);
+// Left: Warm Human (Orange)
+c.fillStyle = '#ff9f43';
+drawRoundedRectTo(c, 32, 56, 36, 44, 8);
+c.fill();
+c.save();
+c.translate(50, 36);
+c.scale(0.75, 0.75);
+drawFaceDetailsTo(c, demoAppReal, true, false, false, false, false);
+c.restore();
+c.fillStyle = '#55efc4';
+c.font = 'bold 9px Courier New';
+c.textAlign = 'center';
+c.fillText('WARM = OK', 50, 109);
+// Right: Cold Anomaly (Blue + Red Eyes)
+c.fillStyle = '#0984e3';
+drawRoundedRectTo(c, 132, 56, 36, 44, 8);
+c.fill();
+c.save();
+c.translate(150, 36);
+c.scale(0.75, 0.75);
+drawFaceDetailsTo(c, demoAppReal, true, false, true, true, false);
+c.restore();
+c.fillStyle = '#ff6b81';
+c.fillText('COLD / EYES!', 150, 109);
+}
+// 7. UV Light Demo
+if (demoCanvases.uv) {
+var c = demoCanvases.uv.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+c.fillStyle = '#0d061a';
+c.fillRect(0, 0, 200, 115);
+c.fillStyle = '#1e1238';
+drawRoundedRectTo(c, 72, 24, 56, 76, 12);
+c.fill();
+var pulseAlpha = 0.45 + Math.sin(t * 4) * 0.35;
+drawHandprintTo(c, 92, 58, pulseAlpha, '#ff4757');
+drawHandprintTo(c, 110, 76, pulseAlpha, '#00cec9');
+c.fillStyle = '#dcd6ff';
+c.font = 'bold 9px Courier New';
+c.textAlign = 'center';
+c.fillText('GLOWING UV PRINTS', 100, 109);
+}
+// 8. Window Twin & Weird Order Demo
+if (demoCanvases.twin) {
+var c = demoCanvases.twin.getContext('2d');
+c.clearRect(0, 0, 400, 115);
+c.fillStyle = '#10151f';
+c.fillRect(0, 0, 400, 115);
+// Visitor inside
+c.save();
+c.translate(105, 68);
+c.scale(0.95, 0.95);
+drawFaceDetailsTo(c, demoAppReal, false, false, false, false, false);
+c.restore();
+// Speech bubble
+c.fillStyle = '#141821';
+c.strokeStyle = '#ff4757';
+c.lineWidth = 1.5;
+drawRoundedRectTo(c, 45, 10, 120, 24, 5);
+c.fill();
+c.stroke();
+c.fillStyle = '#ff6b81';
+c.font = 'bold 10px Courier New';
+c.textAlign = 'center';
+c.fillText('"YOUR PULSE"', 105, 25);
+// Window on right with identical twin peeking in
+c.fillStyle = '#050811';
+c.fillRect(245, 14, 110, 86);
+c.strokeStyle = '#34495e';
+c.strokeRect(245, 14, 110, 86);
+c.save();
+c.translate(300, 66);
+c.scale(0.85, 0.85);
+drawFaceDetailsTo(c, demoAppReal, false, false, false, false, false);
+c.restore();
+c.fillStyle = '#ffeaa7';
+c.font = 'bold 9px Courier New';
+c.fillText('TWIN IN WINDOW!', 300, 95);
+}
+// 9. Wipe Glass / Desk Demo
+if (demoCanvases.wipe) {
+var c = demoCanvases.wipe.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+c.fillStyle = '#17274a';
+c.fillRect(25, 12, 150, 80);
+var fogLevel = 0.5 + Math.sin(t * 2.5) * 0.4;
+c.fillStyle = 'rgba(180, 200, 220, ' + fogLevel + ')';
+c.fillRect(25, 12, 150, 80);
+// Animated wiping hand circle
+var wx = 100 + Math.cos(t * 5) * 32;
+var wy = 52 + Math.sin(t * 5) * 14;
+c.strokeStyle = '#74b9ff';
+c.lineWidth = 2;
+c.beginPath();
+c.arc(wx, wy, 14, 0, Math.PI * 2);
+c.stroke();
+c.fillStyle = '#dfe6e9';
+c.font = 'bold 9px Courier New';
+c.textAlign = 'center';
+c.fillText('TAP TO WIPE FOG / FROST', 100, 106);
+}
+// 10. Radio & Shop Demo
+if (demoCanvases.radio) {
+var c = demoCanvases.radio.getContext('2d');
+c.clearRect(0, 0, 200, 115);
+// Radio box
+c.fillStyle = '#c23616';
+drawRoundedRectTo(c, 62, 46, 76, 42, 6);
+c.fill();
+c.fillStyle = '#2f3542';
+c.fillRect(70, 56, 38, 22);
+c.beginPath();
+c.arc(122, 67, 8, 0, Math.PI * 2);
+c.fill();
+// Floating music waves
+c.fillStyle = '#ffeaa7';
+c.font = 'bold 13px Courier New';
+c.textAlign = 'center';
+var waveY = 34 - Math.abs(Math.sin(t * 4)) * 8;
+c.fillText('~ ♪ ~ +SANITY', 100, waveY);
+c.fillStyle = '#55efc4';
+c.font = 'bold 9px Courier New';
+c.fillText('SLOWS TIMERS & HEALS', 100, 104);
+}
+}
 function render() {
 ctx.save();
 if (state === 'MENU') {
@@ -2081,6 +2574,7 @@ var dt = Math.min(0.05, (now - lastTime) / 1000);
 lastTime = now;
 update(dt);
 render();
+renderHowToAnimations(now);
 requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
