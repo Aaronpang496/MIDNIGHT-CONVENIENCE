@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MIDNIGHT CONVENIENCE // TERROR EDITION</title>
+<title>MIDNIGHT SHIFT // ANOMALY WATCH</title>
 <style>
 ￼ {
 box-sizing: border-box;
@@ -13,7 +13,7 @@ user-select: none;
 -webkit-user-select: none;
 }
 html, body {
-background-color: #07090d;
+background-color: #030406;
 color: #dfe6e9;
 font-family: 'Courier New', Courier, monospace;
 overflow: hidden;
@@ -26,23 +26,24 @@ height: 100%;
 max-width: 900px;
 width: 100%;
 margin: 0 auto;
-border-left: 2px solid #2d3436;
-border-right: 2px solid #2d3436;
-background: #0e1219;
-transition: filter 0.25s, transform 0.12s;
+border-left: 2px solid #1e2329;
+border-right: 2px solid #1e2329;
+background: #06080c;
+overflow: hidden;
 }
 #game-container.cold-touch {
-filter: saturate(0.15) hue-rotate(175deg) contrast(1.35) brightness(0.75);
+filter: saturate(0.08) hue-rotate(175deg) contrast(1.55) brightness(0.65);
 }
 #game-container.terror-pulse {
-animation: terrorShake 0.14s infinite;
+animation: violentShake 0.08s infinite;
 }
-@keyframes terrorShake {
-0% { transform: translate(0, 0); }
-25% { transform: translate(-3px, 2px); }
-50% { transform: translate(3px, -2px); }
-75% { transform: translate(-2px, -3px); }
-100% { transform: translate(2px, 3px); }
+@keyframes violentShake {
+0% { transform: translate(0, 0) rotate(0deg); }
+20% { transform: translate(-7px, 5px) rotate(-1.5deg); }
+40% { transform: translate(8px, -6px) rotate(1.8deg); }
+60% { transform: translate(-6px, -5px) rotate(-1.2deg); }
+80% { transform: translate(6px, 7px) rotate(1.4deg); }
+100% { transform: translate(0, 0) rotate(0deg); }
 }
 canvas {
 display: block;
@@ -51,17 +52,16 @@ height: 100%;
 position: relative;
 z-index: 1;
 }
-/* Vignette Dread Overlay /
 #dread-vignette {
 position: absolute;
 inset: 0;
 pointer-events: none;
 z-index: 8;
-opacity: 0;
-background: radial-gradient(circle at center, transparent 42%, rgba(160, 10, 20, 0.72) 100%);
+opacity: 0.22;
+background: radial-gradient(circle at center, transparent 34%, rgba(5, 0, 0, 0.88) 80%, rgba(130, 0, 10, 0.94) 100%);
 transition: opacity 0.25s;
 }
-/ Top HUD */
+/* Top HUD */
 #hud {
 position: absolute;
 top: 0;
@@ -73,28 +73,28 @@ flex-wrap: wrap;
 justify-content: space-between;
 align-items: center;
 gap: 6px;
-background: linear-gradient(180deg, rgba(7,9,13,0.96) 0%, rgba(7,9,13,0) 100%);
+background: linear-gradient(180deg, rgba(3,4,6,0.96) 0%, rgba(3,4,6,0) 100%);
 pointer-events: none;
 z-index: 10;
 }
 .hud-box {
-background: rgba(18, 23, 33, 0.92);
-border: 1px solid #3d4852;
+background: rgba(10, 12, 17, 0.92);
+border: 1px solid #353b48;
 padding: 5px 8px;
-border-radius: 6px;
+border-radius: 5px;
 font-size: 12px;
 font-weight: bold;
-letter-spacing: 0.5px;
+letter-spacing: 0.6px;
 }
-#clock { color: #74b9ff; font-size: 13px; }
+#clock { color: #ff6b81; font-size: 13px; }
 #cash-display { color: #55efc4; }
 #streak-display { color: #ffeaa7; }
 #sanity-wrap { display: flex; align-items: center; gap: 5px; }
 #sanity-bar-bg {
 width: 65px;
 height: 9px;
-background: #2d3436;
-border: 1px solid #636e72;
+background: #1e2229;
+border: 1px solid #57606f;
 border-radius: 3px;
 overflow: hidden;
 }
@@ -102,7 +102,7 @@ overflow: hidden;
 width: 100%;
 height: 100%;
 background: #55efc4;
-transition: width 0.2s, background 0.2s;
+transition: width 0.15s, background 0.15s;
 }
 /* Bottom Touch Controls */
 #controls {
@@ -114,7 +114,7 @@ padding: 8px 10px 10px 10px;
 display: flex;
 flex-direction: column;
 gap: 7px;
-background: linear-gradient(0deg, rgba(7,9,13,0.98) 78%, rgba(7,9,13,0) 100%);
+background: linear-gradient(0deg, rgba(3,4,6,0.98) 80%, rgba(3,4,6,0) 100%);
 z-index: 15;
 }
 .btn-row {
@@ -127,56 +127,56 @@ font-family: 'Courier New', Courier, monospace;
 font-weight: bold;
 font-size: 11px;
 padding: 12px 4px;
-border-radius: 7px;
-border: 2px solid #485460;
-background: #171f29;
-color: #f1f2f6;
+border-radius: 6px;
+border: 2px solid #3d4452;
+background: #10141c;
+color: #dfe4ea;
 cursor: pointer;
 text-transform: uppercase;
--webkit-tap-highlight-color: rgba(85, 239, 196, 0.3);
+-webkit-tap-highlight-color: rgba(255, 71, 87, 0.3);
 }
 button:active {
-transform: scale(0.96);
+transform: scale(0.95);
 }
 #btn-cctv.active {
-background: #004d40;
+background: #00382e;
 border-color: #55efc4;
 color: #55efc4;
-box-shadow: 0 0 10px rgba(85, 239, 196, 0.25);
+box-shadow: 0 0 12px rgba(85, 239, 196, 0.3);
 }
 #btn-uv.active {
-background: #3c1e70;
+background: #2c1454;
 border-color: #a29bfe;
 color: #dcd6ff;
-box-shadow: 0 0 10px rgba(162, 155, 254, 0.3);
+box-shadow: 0 0 12px rgba(162, 155, 254, 0.35);
 }
 #btn-radio.active {
-background: #5c3d00;
+background: #472e00;
 border-color: #ffeaa7;
 color: #ffeaa7;
 }
 #btn-serve {
-border-color: #0984e3;
+border-color: #2e86de;
 color: #74b9ff;
 font-size: 12px;
 }
 #btn-lock {
-border-color: #e17055;
-color: #fab1a0;
+border-color: #c23616;
+color: #ff6b81;
 font-size: 12px;
 }
 #btn-lock.struggle {
-background: #8b0000;
-border-color: #ff4757;
+background: #900000;
+border-color: #ff2e4c;
 color: #ffffff;
-animation: pulseRed 0.2s infinite alternate;
+animation: pulseRed 0.14s infinite alternate;
 }
 @keyframes pulseRed {
-from { transform: scale(0.96); }
-to { transform: scale(1.04); }
+from { transform: scale(0.95); }
+to { transform: scale(1.06); }
 }
 #btn-shop {
-border-color: #00b894;
+border-color: #009432;
 color: #55efc4;
 font-size: 12px;
 }
@@ -187,100 +187,113 @@ top: 0;
 left: 0;
 right: 0;
 bottom: 0;
-background: linear-gradient(180deg, rgba(7,9,13,0.35) 0%, rgba(7,9,13,0.9) 42%, rgba(7,9,13,0.98) 100%);
+background: linear-gradient(180deg, rgba(3,4,6,0.12) 0%, rgba(3,4,6,0.82) 42%, rgba(3,4,6,0.98) 100%);
 display: flex;
 flex-direction: column;
 justify-content: flex-end;
 align-items: center;
-padding: 16px;
+padding: 14px;
 text-align: center;
 z-index: 999;
 }
 .hidden { display: none !important; }
 .title-badge {
-background: rgba(14, 19, 28, 0.92);
-border: 2px solid #55efc4;
-padding: 10px 16px;
-border-radius: 10px;
-margin-bottom: 10px;
-box-shadow: 0 0 20px rgba(85, 239, 196, 0.2);
+background: rgba(10, 12, 17, 0.92);
+border: 2px solid #ff4757;
+padding: 9px 14px;
+border-radius: 8px;
+margin-bottom: 8px;
+box-shadow: 0 0 22px rgba(255, 71, 87, 0.25);
 width: 100%;
 max-width: 440px;
 }
 .title-badge h1 {
-color: #55efc4;
-font-size: 18px;
+color: #ff4757;
+font-size: 17px;
 letter-spacing: 2px;
-margin-bottom: 4px;
+margin-bottom: 3px;
 }
 .title-badge p {
-color: #fab1a0;
-font-size: 11px;
-letter-spacing: 0.8px;
+color: #dfe4ea;
+font-size: 10.5px;
+letter-spacing: 0.4px;
 }
-/* Mode Selector Pills */
-.mode-selector {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 6px;
+.selector-label {
 width: 100%;
 max-width: 440px;
-margin-bottom: 10px;
-}
-.mode-btn {
-padding: 9px 4px;
+text-align: left;
 font-size: 10px;
-background: #151c26;
-border: 2px solid #3d4852;
-color: #b2bec3;
-border-radius: 8px;
+color: #a4b0be;
+margin-bottom: 3px;
+letter-spacing: 1px;
 }
-.mode-btn.selected[data-mode="CHILL"] {
+.mode-selector, .bg-selector {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 5px;
+width: 100%;
+max-width: 440px;
+margin-bottom: 8px;
+}
+.mode-btn, .bg-btn {
+padding: 8px 3px;
+font-size: 9.5px;
+background: #10141c;
+border: 2px solid #2f3542;
+color: #a4b0be;
+border-radius: 6px;
+}
+.mode-btn.selected[data-mode="BALANCED"] {
 border-color: #55efc4;
 color: #55efc4;
-background: #0d2b26;
+background: #0a2922;
 }
-.mode-btn.selected[data-mode="CREEPY"] {
+.mode-btn.selected[data-mode="DREAD"] {
 border-color: #ffeaa7;
 color: #ffeaa7;
-background: #2e2610;
+background: #2b230d;
 }
 .mode-btn.selected[data-mode="NIGHTMARE"] {
-border-color: #ff7675;
-color: #ff7675;
-background: #331114;
+border-color: #ff7f50;
+color: #ff7f50;
+background: #2e160c;
 }
 .mode-btn.selected[data-mode="TERRIFYING"] {
-border-color: #ff2e4c;
-color: #ff6b81;
-background: #3d0810;
-box-shadow: 0 0 12px rgba(255, 46, 76, 0.45);
+border-color: #ff002b;
+color: #ffffff;
+background: #59000f;
+box-shadow: 0 0 12px rgba(255, 0, 43, 0.5);
+}
+.bg-btn.selected {
+border-color: #74b9ff;
+color: #74b9ff;
+background: #0e2238;
 }
 .menu-buttons {
 display: flex;
 gap: 10px;
 width: 100%;
 max-width: 440px;
-margin-bottom: 6px;
+margin-bottom: 4px;
 }
 .start-btn {
 flex: 2;
-padding: 15px 16px;
+padding: 14px 16px;
 font-size: 14px;
-background: #55efc4;
-color: #07090d;
-border: 2px solid #ffffff;
+background: #ff4757;
+color: #ffffff;
+border: 2px solid #ff6b81;
 border-radius: 8px;
 font-weight: bold;
-box-shadow: 0 4px 15px rgba(85, 239, 196, 0.35);
+box-shadow: 0 4px 18px rgba(255, 71, 87, 0.4);
 }
 .howto-btn {
 flex: 1;
-padding: 15px 8px;
+padding: 14px 8px;
 font-size: 12px;
-background: #1e272e;
-color: #74b9ff;
-border: 2px solid #74b9ff;
+background: #141821;
+color: #dfe4ea;
+border: 2px solid #57606f;
 border-radius: 8px;
 }
 /* Modal Windows */
@@ -293,19 +306,19 @@ width: 92%;
 max-width: 460px;
 max-height: 84%;
 overflow-y: auto;
-background: #151c26;
-border: 2px solid #74b9ff;
-border-radius: 12px;
+background: #0d1017;
+border: 2px solid #ff4757;
+border-radius: 10px;
 padding: 18px;
 z-index: 1100;
 text-align: left;
-box-shadow: 0 10px 40px rgba(0,0,0,0.88);
+box-shadow: 0 12px 45px rgba(0,0,0,0.95);
 }
 .modal-box h2 {
-color: #74b9ff;
+color: #ff4757;
 font-size: 16px;
 margin-bottom: 10px;
-border-bottom: 1px solid #2d3436;
+border-bottom: 1px solid #2f3542;
 padding-bottom: 6px;
 }
 .guide-section {
@@ -326,46 +339,46 @@ gap: 6px;
 margin-top: 6px;
 }
 .clue-card {
-background: #1e2735;
-border: 1px solid #3d4852;
+background: #161b26;
+border: 1px solid #2f3542;
 padding: 7px;
 border-radius: 6px;
 font-size: 11px;
 }
-.clue-card b { color: #fab1a0; display: block; margin-bottom: 2px; }
+.clue-card b { color: #ff6b81; display: block; margin-bottom: 2px; }
 .shop-item {
 display: flex;
 justify-content: space-between;
 align-items: center;
-background: #1e2735;
-border: 1px solid #3d4852;
+background: #161b26;
+border: 1px solid #2f3542;
 padding: 10px;
 border-radius: 8px;
 margin-bottom: 8px;
 gap: 10px;
 }
 .shop-info h4 { color: #ffeaa7; font-size: 13px; margin-bottom: 3px; }
-.shop-info p { color: #b2bec3; font-size: 11px; }
+.shop-info p { color: #a4b0be; font-size: 11px; }
 .buy-btn {
 padding: 10px 12px;
-background: #00b894;
-color: #07090d;
+background: #009432;
+color: #ffffff;
 border: none;
 border-radius: 6px;
 font-weight: bold;
 min-width: 72px;
 }
 .buy-btn:disabled {
-background: #2d3436;
-color: #636e72;
+background: #2f3542;
+color: #57606f;
 }
 .close-modal-btn {
 width: 100%;
 padding: 12px;
 margin-top: 8px;
-background: #2d3436;
-border-color: #74b9ff;
-color: #74b9ff;
+background: #1e2430;
+border-color: #ff4757;
+color: #ff6b81;
 font-size: 13px;
 }
 </style>
@@ -375,10 +388,10 @@ font-size: 13px;
 <div id="dread-vignette"></div>
 <div id="hud">
 <div class="hud-box" id="clock">02:00 AM</div>
-<div class="hud-box" id="cash-display">$20</div>
+<div class="hud-box" id="cash-display">$15</div>
 <div class="hud-box" id="streak-display">STREAK: 0</div>
 <div class="hud-box" id="sanity-wrap">
-<span>FOCUS</span>
+<span>SANITY</span>
 <div id="sanity-bar-bg"><div id="sanity-bar"></div></div>
 </div>
 </div>
@@ -395,62 +408,70 @@ font-size: 13px;
 <button id="btn-shop" type="button">[ UPGRADES ]</button>
 </div>
 </div>
-<!-- Creative Start Screen -->
+<!-- Start Screen Overlay -->
 <div id="start-screen" class="overlay">
 <div class="title-badge">
-<h1>MIDNIGHT SHIFT 24/7</h1>
-<p id="mode-desc">CHILL SHIFT: RELAXED PACE, CLEAR CLUES</p>
+<h1>ANOMALOUS NIGHT SHIFT</h1>
+<p id="mode-desc">BALANCED: FAIR TIMERS, CLEAR CLUES & HORROR PAYOFFS</p>
 </div>
+<div class="selector-label">SHIFT LOCATION / BACKGROUND</div>
+<div class="bg-selector">
+<button class="bg-btn selected" data-bg="STORE" type="button">24H MART</button>
+<button class="bg-btn" data-bg="SUBWAY" type="button">SUBWAY</button>
+<button class="bg-btn" data-bg="GAS" type="button">GAS STOP</button>
+<button class="bg-btn" data-bg="HOSPITAL" type="button">NIGHT WARD</button>
+</div>
+<div class="selector-label">DIFFICULTY / HORROR INTENSITY</div>
 <div class="mode-selector">
-<button class="mode-btn selected" data-mode="CHILL" type="button">CHILL</button>
-<button class="mode-btn" data-mode="CREEPY" type="button">CREEPY</button>
+<button class="mode-btn selected" data-mode="BALANCED" type="button">BALANCED</button>
+<button class="mode-btn" data-mode="DREAD" type="button">DREAD</button>
 <button class="mode-btn" data-mode="NIGHTMARE" type="button">NIGHTMARE</button>
-<button class="mode-btn" data-mode="TERRIFYING" type="button">TERRIFYING</button>
+<button class="mode-btn" data-mode="TERRIFYING" type="button">LETHAL</button>
 </div>
 <div class="menu-buttons">
-<button class="start-btn" id="btn-start" type="button">CLOCK IN (START)</button>
+<button class="start-btn" id="btn-start" type="button">START SHIFT</button>
 <button class="howto-btn" id="btn-howto" type="button">HOW TO PLAY</button>
 </div>
 </div>
 <!-- How To Play Modal -->
 <div id="howto-modal" class="modal-box hidden">
-<h2>EMPLOYEE FIELD MANUAL // SURVIVAL RULES</h2>
+<h2>EMPLOYEE FIELD GUIDE</h2>
 <div class="guide-section">
-<h3>1. YOUR SHIFT GOAL</h3>
-Survive from <b>02:00 AM to 06:00 AM</b>. Serve normal visitors for cash ($). Block impostors with <b>SLAM GATE</b> before they reach across the counter!
+<h3>1. INSPECT & DECIDE (12:00 AM - 06:00 AM)</h3>
+Normal humans pay cash and keep your Sanity steady. If an impostor slips through—or your Sanity reaches 0—they breach the counter.
 </div>
 <div class="guide-section">
-<h3>2. COLD TOUCH & TERRIFYING MODE</h3>
-Letting an impostor reach you triggers a <b>COLD TOUCH</b>: pale freeze tint, sluggish inputs, heavy Focus loss, and lingering frost handprints. In <b>TERRIFYING</b> mode, intruders step right up to the glass, blackouts hit harder, and a second cold touch ends the shift!
+<h3>2. YOUR COUNTER TOOLS</h3>
+Use <b>THERMAL CAM</b> and <b>UV BLACKLIGHT</b> for quick checks (leaving sensors on slowly drains Sanity in harder modes). Turn on the <b>RADIO</b> to calm nerves and slow visitor timers. Tap the glass mirror/cooler to wipe away fog!
 </div>
 <div class="guide-section">
-<h3>3. PSYCHOLOGICAL & VISUAL CLUES</h3>
+<h3>3. ANOMALY CLUES</h3>
 <div class="guide-grid">
-<div class="clue-card"><b>DOPPELGÄNGER</b>A twin taps on the glass window outside while another stands at the counter!</div>
-<div class="clue-card"><b>EYE TRACKING</b>Pupils lock onto you whenever you turn on Thermal or UV.</div>
-<div class="clue-card"><b>NO REFLECTION</b>Invisible in the glass drink cooler behind them.</div>
-<div class="clue-card"><b>COLD SIGNATURE</b>Bright blue body heat on Thermal Cam.</div>
-<div class="clue-card"><b>UV HANDPRINTS</b>Glowing static marks appear under UV Blacklight.</div>
-<div class="clue-card"><b>SHUTTER GRAB</b>Mash SLAM GATE if fingers catch the shutter!</div>
+<div class="clue-card"><b>NO REFLECTION</b>Missing from the glass mirror/cooler behind them.</div>
+<div class="clue-card"><b>SUB-ZERO HEAT</b>Freezing blue body on Thermal Cam.</div>
+<div class="clue-card"><b>RED PUPILS</b>Glowing eyes that track you on Thermal/UV.</div>
+<div class="clue-card"><b>UV PRINTS</b>Glowing handprints under UV Blacklight.</div>
+<div class="clue-card"><b>WINDOW TWIN</b>A doppelgänger stares through the front window.</div>
+<div class="clue-card"><b>TWITCH / ARMS</b>Neck snap, stretched arms, lagging shadow, or weird order.</div>
 </div>
 </div>
-<button class="close-modal-btn" id="btn-close-howto" type="button">GOT IT // BACK TO COUNTER</button>
+<button class="close-modal-btn" id="btn-close-howto" type="button">BACK TO DESK</button>
 </div>
 <!-- Upgrade Shop Modal -->
 <div id="shop-modal" class="modal-box hidden">
-<h2>NIGHT SHIFT UPGRADE TERMINAL</h2>
-<p style="font-size: 12px; color: #55efc4; margin-bottom: 10px;" id="shop-cash-label">AVAILABLE CASH: $20</p>
+<h2>SECURITY TERMINAL</h2>
+<p style="font-size: 12px; color: #55efc4; margin-bottom: 10px;" id="shop-cash-label">AVAILABLE CASH: $15</p>
 <div id="shop-list"></div>
 <button class="close-modal-btn" id="btn-close-shop" type="button">RESUME SHIFT</button>
 </div>
 <!-- End Screen -->
-<div id="end-screen" class="overlay hidden" style="justify-content: center; background: rgba(7,9,13,0.97);">
-<div class="title-badge" style="max-width: 420px; width: 100%; padding: 20px;">
-<h1 id="end-title">SHIFT COMPLETE</h1>
+<div id="end-screen" class="overlay hidden" style="justify-content: center; background: rgba(3,0,0,0.86);">
+<div class="title-badge" style="max-width: 420px; width: 100%; padding: 20px; border-color: #ff4757;">
+<h1 id="end-title" style="color: #ff4757;">YOU DIED</h1>
 <p id="end-reason" style="color: #dfe6e9; font-size: 13px; line-height: 1.5; margin-top: 10px;"></p>
 </div>
 <div class="menu-buttons" style="margin-top: 12px;">
-<button class="start-btn" id="btn-restart" type="button">WORK NEXT NIGHT</button>
+<button class="start-btn" id="btn-restart" type="button">PLAY AGAIN</button>
 </div>
 </div>
 </div>
@@ -496,7 +517,7 @@ resize();
 // Audio Synth
 var audioCtx = null;
 function playTone(freq, type, duration, vol) {
-vol = vol || 0.07;
+vol = vol || 0.08;
 try {
 if (!audioCtx) {
 var AC = window.AudioContext || window.webkitAudioContext;
@@ -518,49 +539,101 @@ osc.stop(audioCtx.currentTime + duration);
 }
 function sfxDoorBell(distorted) {
 if (distorted) {
-playTone(466.16, 'sawtooth', 0.24, 0.07);
-setTimeout(function() { playTone(277.18, 'sawtooth', 0.42, 0.08); }, 170);
+playTone(415.3, 'sawtooth', 0.25, 0.07);
+setTimeout(function() { playTone(220, 'sawtooth', 0.42, 0.08); }, 160);
 } else {
-playTone(587.33, 'sine', 0.15, 0.07);
-setTimeout(function() { playTone(440, 'sine', 0.25, 0.07); }, 130);
+playTone(587.33, 'sine', 0.14, 0.07);
+setTimeout(function() { playTone(440, 'sine', 0.22, 0.07); }, 120);
 }
 }
 function sfxCash() {
-playTone(880, 'sine', 0.08, 0.08);
-setTimeout(function() { playTone(1174.66, 'sine', 0.18, 0.08); }, 70);
+playTone(880, 'sine', 0.08, 0.07);
+setTimeout(function() { playTone(1174.66, 'sine', 0.16, 0.07); }, 70);
 }
 function sfxShutter() {
-playTone(165, 'triangle', 0.22, 0.1);
+playTone(150, 'triangle', 0.22, 0.11);
 }
 function sfxColdTouch() {
-playTone(82, 'sawtooth', 0.75, 0.13);
-playTone(52, 'sine', 0.95, 0.15);
+playTone(75, 'sawtooth', 0.85, 0.14);
+playTone(46, 'sine', 1.0, 0.16);
 }
 function sfxDreadSting() {
-playTone(110, 'sawtooth', 0.5, 0.1);
-setTimeout(function() { playTone(103.8, 'sawtooth', 0.6, 0.1); }, 120);
+playTone(98, 'sawtooth', 0.5, 0.09);
+setTimeout(function() { playTone(92.5, 'sawtooth', 0.55, 0.09); }, 110);
 }
-function sfxFail() {
-playTone(210, 'sawtooth', 0.18, 0.08);
-setTimeout(function() { playTone(140, 'sawtooth', 0.35, 0.08); }, 150);
+function sfxDeathSequence() {
+playTone(55, 'sine', 0.7, 0.24);
+playTone(42, 'triangle', 0.8, 0.24);
+setTimeout(function() {
+playTone(185, 'sawtooth', 1.3, 0.15);
+playTone(196, 'sawtooth', 1.3, 0.15);
+playTone(740, 'sawtooth', 1.1, 0.11);
+}, 350);
 }
 function sfxClick() {
-playTone(820, 'sine', 0.04, 0.05);
+playTone(780, 'sine', 0.04, 0.05);
 }
-// Difficulty / Horror Mode
-var difficulty = 'CHILL'; // CHILL, CREEPY, NIGHTMARE, TERRIFYING
+// Difficulty & Background Theme Selection
+var difficulty = 'BALANCED'; // BALANCED, DREAD, NIGHTMARE, TERRIFYING
+var bgTheme = 'STORE'; // STORE, SUBWAY, GAS, HOSPITAL
 var MODE_INFO = {
-CHILL: 'CHILL SHIFT: RELAXED PACE, CLEAR CLUES',
-CREEPY: 'CREEPY SHIFT: EYE TRACKING, WINDOW MIMICS & COLD TOUCH',
-NIGHTMARE: 'NIGHTMARE: COUNTER HANDS, BACKWARD CLOCK & SHUTTER STRUGGLES',
-TERRIFYING: 'TERRIFYING: LURKING SHADOWS, HEAVY BLACKOUTS & LETHAL TOUCH'
+BALANCED: 'BALANCED: GENEROUS TIMERS, CLEAR CLUES & HORROR PAYOFFS',
+DREAD: 'DREAD: WINDOW TWINS, SHUTTER GRABS & MODERATE TIMERS',
+NIGHTMARE: 'NIGHTMARE: COUNTER HANDS, BACKWARD CLOCK & DARK ROOMS',
+TERRIFYING: 'LETHAL: FAIR 15s TIMERS, ONE MISTAKE = INSTANT DEATH'
+};
+var THEMES = {
+STORE: {
+wall: '#10151f',
+coolerBg: '#17274a',
+coolerBorder: '#34495e',
+winBg: '#050811',
+signText: 'OPEN 24H',
+signColor: '#ff4757',
+counterTop: '#3d4452',
+counterBody: '#1a202c',
+items: ['CUP NOODLES', 'ICED COFFEE', 'ENERGY DRINK', 'RICE BALL', 'MILK TEA', 'COLD SODA']
+},
+SUBWAY: {
+wall: '#121716',
+coolerBg: '#192b28',
+coolerBorder: '#3b524e',
+winBg: '#040706',
+signText: 'LAST TRAIN',
+signColor: '#ffeaa7',
+counterTop: '#576574',
+counterBody: '#1e272e',
+items: ['METRO PASS', 'DAY TICKET', 'EXPRESS TOKEN', 'ROUTE MAP', 'CARD TOP-UP', 'NIGHT PASS']
+},
+GAS: {
+wall: '#171210',
+coolerBg: '#2b1e19',
+coolerBorder: '#593e34',
+winBg: '#070504',
+signText: 'FUEL 24/7',
+signColor: '#ff7f50',
+counterTop: '#63473b',
+counterBody: '#211713',
+items: ['PUMP 4 GAS', 'MOTOR OIL', 'ROAD SNACK', 'HOT COFFEE', 'TIRE PATCH', 'FLASHLIGHT']
+},
+HOSPITAL: {
+wall: '#0f181c',
+coolerBg: '#162c33',
+coolerBorder: '#2e5966',
+winBg: '#04090b',
+signText: 'WARD 04',
+signColor: '#55efc4',
+counterTop: '#487eb0',
+counterBody: '#192a36',
+items: ['PAIN MEDS', 'BANDAGES', 'SLEEP DROPS', 'CHART FILE', 'SALINE BAG', 'VISITOR TAG']
+}
 };
 // Game State
-var state = 'MENU';
+var state = 'MENU'; // MENU, PLAYING, PAUSED, DYING, ENDED
 var gameTimeMinutes = 120; // 02:00 AM -> 360 (06:00 AM)
 var clockGlitchTimer = 0;
 var focus = 100;
-var cash = 20;
+var cash = 15;
 var streak = 0;
 var totalServed = 0;
 var totalBlocked = 0;
@@ -569,7 +642,7 @@ var viewMode = 'NORMAL'; // NORMAL, CCTV, UV
 var radioOn = false;
 var radioBeatTimer = 0;
 var powerOutageTimer = 0;
-var coolerFog = 0;
+var coolerFog = 0.25;
 // Psychological & Cold Touch states
 var coldTouchTimer = 0;
 var terrorPulseTimer = 0;
@@ -578,28 +651,33 @@ var counterHandTimer = 0;
 var shutterStruggle = 0;
 var mimicVoiceTimer = 0;
 var staticBurstTimer = 0;
+// Death Sequence State
+var deathTimer = 0;
+var deathDuration = 2.9;
+var deathReasonText = '';
+var killerShirt = '#e55039';
+var bloodSplatters = [];
 var shutterY = 0;
 var shutterTarget = 0;
 var flashMessage = '';
 var flashColor = '#fff';
 var flashTimer = 0;
 var upgrades = {
-autoWiper: { name: 'COOLER DEFROSTER', desc: 'Stops drink cooler glass from fogging up.', cost: 25, bought: false },
-coffeeMachine: { name: 'ESPRESSO BAR', desc: '+$6 bonus tip on every normal customer served.', cost: 35, bought: false },
-reinforcedGate: { name: 'TITANIUM SHUTTER', desc: 'Prevents shutter grabs & awards +$12 bounty.', cost: 40, bought: false },
-backupGen: { name: 'BACKUP GENERATOR', desc: 'Stops power outages & clears frost handprints.', cost: 30, bought: false }
+autoWiper: { name: 'GLASS DEFROSTER', desc: 'Stops reflection glass from fogging up.', cost: 25, bought: false },
+coffeeMachine: { name: 'ESPRESSO BAR', desc: '+$5 bonus tip on every normal visitor served.', cost: 35, bought: false },
+reinforcedGate: { name: 'TITANIUM SHUTTER', desc: 'Prevents shutter grabs & awards +$10 bounty.', cost: 40, bought: false },
+backupGen: { name: 'BACKUP GENERATOR', desc: 'Prevents blackouts & clears frost marks.', cost: 30, bought: false }
 };
 var customer = null;
-var nextSpawnTimer = 1.0;
+var nextSpawnTimer = 0.8;
 var menuVisitor = {
 swayPhase: 0,
 glitchTimer: 0,
 isGlitching: false,
-shirt: '#4a69bd'
+shirt: '#2f3542'
 };
-var NORMAL_ORDERS = ['CUP NOODLES', 'ICED COFFEE', 'ENERGY DRINK', 'RICE BALL', 'MILK TEA', 'COLD SODA', 'HOT BUN'];
-var WEIRD_ORDERS = ['BATTERY ACID', 'STATIC SOUP', '3AM SHADOWS', 'WARM BLOOD?', 'YOUR SHIFT', 'NOTHING...'];
-var SHIRT_COLORS = ['#4a69bd', '#78e08f', '#e55039', '#fa983a', '#82ccdd', '#b8e994', '#cf6a87'];
+var WEIRD_ORDERS = ['YOUR PULSE', 'STATIC SOUP', '3AM SHADOWS', 'WARM BLOOD', 'LOCK THE DOOR', 'BEHIND YOU'];
+var SHIRT_COLORS = ['#2f3542', '#3c40c6', '#575fcf', '#808e9b', '#485460', '#6d214f', '#1e272e'];
 var ANOMALY_TYPES = [
 'NO_REFLECTION',
 'COLD_THERMAL',
@@ -614,60 +692,83 @@ var ANOMALY_TYPES = [
 function triggerFlash(msg, color) {
 flashMessage = msg;
 flashColor = color;
-flashTimer = 2.5;
+flashTimer = 2.2;
 }
-function triggerColdTouch(reasonMsg) {
+function startDeathSequence(reasonMsg, killerColor) {
+if (state === 'DYING' || state === 'ENDED') return;
+state = 'DYING';
+deathTimer = 0;
+deathReasonText = reasonMsg;
+killerShirt = killerColor || (customer ? customer.shirt : '#2f3542');
+shutterStruggle = 0;
+updateToolButtons();
+container.classList.remove('cold-touch');
+container.classList.add('terror-pulse');
+sfxDeathSequence();
+bloodSplatters = [];
+for (var i = 0; i < 24; i++) {
+bloodSplatters.push({
+x: Math.random() * W,
+y: Math.random() * H,
+r: 12 + Math.random() * 48,
+dripLen: 15 + Math.random() * 95,
+delay: (i < 10) ? 0.15 + Math.random() * 0.35 : 0.75 + Math.random() * 0.65,
+alpha: 0.75 + Math.random() * 0.25
+});
+}
+}
+function triggerColdTouch(reasonMsg, killerColor) {
 coldTouchCount++;
-coldTouchTimer = (difficulty === 'TERRIFYING') ? 2.1 : 1.7;
-terrorPulseTimer = 0.85;
+// In LETHAL mode, an actual mistake (serving an impostor or letting it reach you) triggers the violent death
+if (difficulty === 'TERRIFYING') {
+startDeathSequence(reasonMsg, killerColor);
+return;
+}
+var focusLoss = (difficulty === 'NIGHTMARE') ? 45 : (difficulty === 'DREAD' ? 38 : 32);
+focus -= focusLoss;
+streak = 0;
+if (focus <= 0) {
+focus = 0;
+startDeathSequence(reasonMsg, killerColor);
+return;
+}
+coldTouchTimer = 1.4;
+terrorPulseTimer = 0.7;
 container.classList.add('cold-touch');
 container.classList.add('terror-pulse');
 sfxColdTouch();
-var focusLoss = (difficulty === 'TERRIFYING') ? 45 : (difficulty === 'NIGHTMARE' ? 35 : 28);
-focus -= focusLoss;
-streak = 0;
 lingeringMarks.push({
-x: W * (0.25 + Math.random() * 0.5),
+x: W * (0.22 + Math.random() * 0.56),
 alpha: 0.9
 });
 if (lingeringMarks.length > 4) lingeringMarks.shift();
-triggerFlash(reasonMsg, '#ff6b81');
+triggerFlash(reasonMsg, '#ff2e4c');
 setTimeout(function() {
 container.classList.remove('cold-touch');
-}, coldTouchTimer * 1000);
+}, 1400);
 setTimeout(function() {
 container.classList.remove('terror-pulse');
-}, 850);
-if (difficulty === 'TERRIFYING' && coldTouchCount >= 2) {
-setTimeout(function() {
-endGame(false, 'The second cold touch pulled you past the counter.');
-}, 950);
-return;
-}
-if (focus <= 0) {
-setTimeout(function() {
-endGame(false, 'Your focus shattered after the cold contact.');
-}, 900);
-}
+}, 700);
 }
 function spawnCustomer() {
-var baseChance = difficulty === 'CHILL' ? 0.42 : (difficulty === 'CREEPY' ? 0.50 : (difficulty === 'NIGHTMARE' ? 0.56 : 0.64));
-var anomalyChance = Math.min(0.75, baseChance + (gameTimeMinutes - 120) * 0.0007);
+var baseChance = difficulty === 'BALANCED' ? 0.44 : (difficulty === 'DREAD' ? 0.50 : (difficulty === 'NIGHTMARE' ? 0.56 : 0.60));
+var anomalyChance = Math.min(0.75, baseChance + (gameTimeMinutes - 120) * 0.0006);
 var isAnomaly = Math.random() < anomalyChance;
-var pool = (difficulty === 'CHILL')
-? ANOMALY_TYPES.filter(function(t) { return t !== 'WINDOW_TWIN'; })
-: ANOMALY_TYPES;
-var anomalyType = isAnomaly ? pool[Math.floor(Math.random() * pool.length)] : null;
+var anomalyType = isAnomaly ? ANOMALY_TYPES[Math.floor(Math.random() * ANOMALY_TYPES.length)] : null;
+var themeOrders = THEMES[bgTheme].items;
 var orderText = (anomalyType === 'WEIRD_ORDER')
 ? WEIRD_ORDERS[Math.floor(Math.random() * WEIRD_ORDERS.length)]
-: NORMAL_ORDERS[Math.floor(Math.random() * NORMAL_ORDERS.length)];
-var basePatience = (difficulty === 'TERRIFYING') ? 16.5 : (difficulty === 'NIGHTMARE' ? 20 : 24);
+: themeOrders[Math.floor(Math.random() * themeOrders.length)];
+// Fair, comfortable inspection timers across ALL modes (even LETHAL gives 15.5s!)
+var basePatience = (difficulty === 'TERRIFYING') ? 15.5
+: (difficulty === 'NIGHTMARE' ? 16.5
+: (difficulty === 'DREAD' ? 18.5 : 21.0));
 customer = {
 isAnomaly: isAnomaly,
 anomalyType: anomalyType,
 order: orderText,
 shirt: SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)],
-heightScale: 0.94 + Math.random() * 0.14,
+heightScale: 0.95 + Math.random() * 0.14,
 x: -0.25,
 targetX: 0.5,
 swayPhase: Math.random() * Math.PI * 2,
@@ -679,21 +780,23 @@ reachProgress: 0,
 lungedCloser: false
 };
 customer.shadowPhase = customer.swayPhase;
-sfxDoorBell(isAnomaly && difficulty !== 'CHILL' && Math.random() < 0.55);
-if (difficulty !== 'CHILL') {
-var outageProb = (difficulty === 'TERRIFYING') ? 0.36 : 0.22;
-if (!upgrades.backupGen.bought && Math.random() < outageProb && powerOutageTimer <= 0) {
-powerOutageTimer = (difficulty === 'TERRIFYING') ? 5.5 : 4.5;
+sfxDoorBell(isAnomaly && Math.random() < 0.5);
+// Occasional blackouts (rare in Balanced, moderate in harder modes)
+var outageProb = (difficulty === 'BALANCED') ? 0.10
+: (difficulty === 'DREAD' ? 0.18
+: (difficulty === 'NIGHTMARE' ? 0.26 : 0.30));
+if (upgrades.backupGen.bought) outageProb = 0;
+if (Math.random() < outageProb && powerOutageTimer <= 0) {
+powerOutageTimer = 3.8;
 sfxDreadSting();
-triggerFlash('BLACKOUT! SOMETHING IS IN THE DARK!', '#ff6b81');
+triggerFlash('POWER FLICKER! USE THERMAL OR UV', '#ffeaa7');
 }
-if ((difficulty === 'NIGHTMARE' || difficulty === 'TERRIFYING') && Math.random() < 0.32) {
-clockGlitchTimer = 3.8;
+if (difficulty !== 'BALANCED' && Math.random() < 0.25) {
+clockGlitchTimer = 3.0;
 }
-if (difficulty === 'TERRIFYING' && isAnomaly && Math.random() < 0.35) {
-staticBurstTimer = 0.65;
-playTone(120, 'sawtooth', 0.45, 0.08);
-}
+if ((difficulty === 'NIGHTMARE' || difficulty === 'TERRIFYING') && isAnomaly && Math.random() < 0.3) {
+staticBurstTimer = 0.45;
+playTone(115, 'sawtooth', 0.35, 0.07);
 }
 }
 function resetGame() {
@@ -702,7 +805,7 @@ state = 'PLAYING';
 gameTimeMinutes = 120;
 clockGlitchTimer = 0;
 focus = 100;
-cash = 20;
+cash = 15;
 streak = 0;
 totalServed = 0;
 totalBlocked = 0;
@@ -710,7 +813,7 @@ coldTouchCount = 0;
 viewMode = 'NORMAL';
 radioOn = false;
 powerOutageTimer = 0;
-coolerFog = 0.18;
+coolerFog = 0.25;
 coldTouchTimer = 0;
 terrorPulseTimer = 0;
 lingeringMarks = [];
@@ -718,10 +821,12 @@ counterHandTimer = 0;
 shutterStruggle = 0;
 mimicVoiceTimer = 0;
 staticBurstTimer = 0;
+deathTimer = 0;
+bloodSplatters = [];
 shutterY = 0;
 shutterTarget = 0;
 customer = null;
-nextSpawnTimer = 0.7;
+nextSpawnTimer = 0.5;
 flashTimer = 0;
 container.classList.remove('cold-touch');
 container.classList.remove('terror-pulse');
@@ -738,7 +843,7 @@ function updateToolButtons() {
 btnCctv.classList.toggle('active', viewMode === 'CCTV');
 btnUv.classList.toggle('active', viewMode === 'UV');
 btnRadio.classList.toggle('active', radioOn);
-btnRadio.textContent = radioOn ? '[ RADIO: ON ]' : (difficulty === 'CHILL' ? '[ LO-FI RADIO ]' : '[ SCANNER ]');
+btnRadio.textContent = radioOn ? '[ RADIO: ON ]' : '[ RADIO ]';
 if (shutterStruggle > 0) {
 btnLock.classList.add('struggle');
 btnLock.textContent = '[ MASH GATE!! ]';
@@ -751,22 +856,22 @@ function endGame(won, reason) {
 state = 'ENDED';
 container.classList.remove('cold-touch');
 container.classList.remove('terror-pulse');
-vignetteEl.style.opacity = 0;
-endTitle.textContent = won ? '06:00 AM // SHIFT SURVIVED' : 'SHIFT TERMINATED';
+vignetteEl.style.opacity = won ? 0 : 0.85;
+endTitle.textContent = won ? '06:00 AM // SHIFT COMPLETE' : 'YOU DIED';
 endTitle.style.color = won ? '#55efc4' : '#ff4757';
 endReason.textContent = reason + ' | Served: ' + totalServed + ' | Blocked: ' + totalBlocked + ' | Cash: $' + cash;
 endScreen.classList.remove('hidden');
-if (won) sfxCash(); else sfxFail();
+if (won) sfxCash();
 }
 function setViewMode(mode) {
-if (state !== 'PLAYING' || coldTouchTimer > 0.8) return;
+if (state !== 'PLAYING' || coldTouchTimer > 0.7) return;
 var prevMode = viewMode;
 viewMode = (viewMode === mode) ? 'NORMAL' : mode;
 updateToolButtons();
 sfxClick();
-var handChance = (difficulty === 'TERRIFYING') ? 0.45 : 0.28;
-if (prevMode === 'CCTV' && viewMode === 'NORMAL' && difficulty !== 'CHILL' && Math.random() < handChance) {
-counterHandTimer = 0.85;
+var handChance = (difficulty === 'BALANCED') ? 0.12 : 0.28;
+if (prevMode === 'CCTV' && viewMode === 'NORMAL' && Math.random() < handChance) {
+counterHandTimer = 0.75;
 sfxDreadSting();
 }
 }
@@ -776,23 +881,25 @@ radioOn = !radioOn;
 updateToolButtons();
 sfxClick();
 if (radioOn) {
-triggerFlash(difficulty === 'CHILL' ? 'LO-FI RADIO: +FOCUS REGEN' : 'SCANNER ACTIVE: +FOCUS (STATIC WARNINGS)', '#ffeaa7');
+triggerFlash('RADIO ON: CALMS VISITORS & RESTORES SANITY', '#ffeaa7');
 }
 }
 function handleServe() {
-if (state !== 'PLAYING' || !customer || customer.state !== 'WAITING' || shutterTarget > 0 || coldTouchTimer > 0.6) return;
+if (state !== 'PLAYING' || !customer || customer.state !== 'WAITING' || shutterTarget > 0 || coldTouchTimer > 0.5) return;
 if (customer.isAnomaly) {
+var kColor = customer.shirt;
+var aName = customer.anomalyType.replace('_', ' ');
 customer.state = 'LEAVING';
 customer.targetX = 1.25;
-triggerColdTouch('COLD TOUCH! IT GRABBED YOUR WRIST! (' + customer.anomalyType.replace('_', ' ') + ')');
+triggerColdTouch('IT GRABBED YOU OVER THE DESK! (' + aName + ')', kColor);
 } else {
 sfxCash();
 totalServed++;
 streak++;
-var tip = 10 + Math.min(10, streak * 2) + (upgrades.coffeeMachine.bought ? 6 : 0);
+var tip = 8 + Math.min(8, streak) + (upgrades.coffeeMachine.bought ? 5 : 0);
 cash += tip;
-focus = Math.min(100, focus + 8);
-triggerFlash('SERVED! +$' + tip + ' (STREAK x' + streak + ')', '#55efc4');
+focus = Math.min(100, focus + 6);
+triggerFlash('SERVED! +$' + tip, '#55efc4');
 customer.state = 'LEAVING';
 customer.targetX = 1.25;
 }
@@ -814,51 +921,58 @@ if (shutterTarget > 0) return;
 sfxShutter();
 if (customer && (customer.state === 'WAITING' || customer.state === 'ENTERING')) {
 if (customer.isAnomaly) {
-var grabThreshold = (difficulty === 'TERRIFYING') ? 0.65 : 0.45;
-if (difficulty !== 'CHILL' && !upgrades.reinforcedGate.bought && customer.patience < customer.maxPatience * grabThreshold) {
-shutterStruggle = (difficulty === 'TERRIFYING') ? 5 : (difficulty === 'NIGHTMARE' ? 4 : 3);
-shutterTarget = 0.66;
+// Shutter grab only happens if patience is under 30% in harder modes
+if (difficulty !== 'BALANCED' && !upgrades.reinforcedGate.bought && customer.patience < customer.maxPatience * 0.30) {
+shutterStruggle = 4;
+shutterTarget = 0.64;
 sfxDreadSting();
 updateToolButtons();
-triggerFlash('FINGERS LOCKED ON GATE! MASH SLAM GATE!', '#ff4757');
+triggerFlash('FINGERS CAUGHT THE GATE! MASH SLAM GATE!', '#ff002b');
 return;
 }
 shutterTarget = 1;
 finishAnomalyBlock();
 } else {
 shutterTarget = 1;
-focus -= (difficulty === 'TERRIFYING' ? 25 : 20);
+focus -= 22;
 streak = 0;
-triggerFlash('WHOOPS! THAT WAS A REGULAR CUSTOMER', '#ffeaa7');
+triggerFlash('INNOCENT LOCKED OUT! (-22 SANITY)', '#ff6b81');
 customer = null;
-nextSpawnTimer = 1.5;
+nextSpawnTimer = 1.1;
 if (focus <= 0) {
-endGame(false, 'You locked out too many innocent customers.');
+focus = 0;
+startDeathSequence('Your mind snapped after locking out the innocent.', '#2f3542');
+return;
 }
-setTimeout(function() { shutterTarget = 0; }, 950);
+setTimeout(function() { shutterTarget = 0; }, 850);
 }
 } else {
 shutterTarget = 1;
-focus -= 4;
-triggerFlash('SHUTTER TESTED (-4 FOCUS)', '#dfe6e9');
-setTimeout(function() { shutterTarget = 0; }, 950);
+focus -= 5;
+triggerFlash('FALSE ALARM (-5 SANITY)', '#dfe6e9');
+if (focus <= 0) {
+focus = 0;
+startDeathSequence('Paranoia consumed you behind the desk.', '#2f3542');
+return;
+}
+setTimeout(function() { shutterTarget = 0; }, 850);
 }
 }
 function finishAnomalyBlock() {
 totalBlocked++;
 streak++;
-var bounty = upgrades.reinforcedGate.bought ? 12 : 6;
+var bounty = upgrades.reinforcedGate.bought ? 10 : 5;
 cash += bounty;
-focus = Math.min(100, focus + 6);
-triggerFlash('IMPOSTOR BLOCKED! +$' + bounty + ' BOUNTY', '#74b9ff');
+focus = Math.min(100, focus + 5);
+triggerFlash('IMPOSTOR BLOCKED! +$' + bounty, '#74b9ff');
 customer = null;
-nextSpawnTimer = 1.6;
-if (difficulty !== 'CHILL' && Math.random() < 0.5) {
-mimicVoiceTimer = 1.05;
+nextSpawnTimer = 1.1;
+if (difficulty !== 'BALANCED' && Math.random() < 0.4) {
+mimicVoiceTimer = 0.9;
 }
 setTimeout(function() {
 shutterTarget = 0;
-}, 1050);
+}, 900);
 }
 function openShop() {
 if (state !== 'PLAYING' || shutterStruggle > 0) return;
@@ -899,7 +1013,7 @@ item.bought = true;
 if (k === 'backupGen') {
 powerOutageTimer = 0;
 lingeringMarks = [];
-focus = Math.min(100, focus + 25);
+focus = Math.min(100, focus + 20);
 }
 if (k === 'autoWiper') coolerFog = 0;
 sfxCash();
@@ -918,7 +1032,7 @@ if (!el) return;
 var lastTap = 0;
 function trigger(e) {
 var now = Date.now();
-if (now - lastTap < 160) return;
+if (now - lastTap < 150) return;
 lastTap = now;
 if (e && e.preventDefault) e.preventDefault();
 if (e && e.stopPropagation) e.stopPropagation();
@@ -928,6 +1042,21 @@ el.addEventListener('touchstart', trigger, { passive: false });
 el.addEventListener('pointerdown', trigger);
 el.addEventListener('click', trigger);
 }
+// Background Theme Selector
+var bgBtns = document.querySelectorAll('.bg-btn');
+for (var b = 0; b < bgBtns.length; b++) {
+(function(btn) {
+bindTap(btn, function() {
+bgTheme = btn.getAttribute('data-bg');
+for (var j = 0; j < bgBtns.length; j++) {
+bgBtns[j].classList.remove('selected');
+}
+btn.classList.add('selected');
+sfxClick();
+});
+})(bgBtns[b]);
+}
+// Difficulty Selector
 var modeBtns = document.querySelectorAll('.mode-btn');
 for (var m = 0; m < modeBtns.length; m++) {
 (function(btn) {
@@ -938,28 +1067,24 @@ modeBtns[j].classList.remove('selected');
 }
 btn.classList.add('selected');
 modeDescEl.textContent = MODE_INFO[difficulty];
-if (difficulty === 'TERRIFYING') {
-sfxDreadSting();
-} else {
 sfxClick();
-}
 });
 })(modeBtns[m]);
 }
 bindTap(canvas, function() {
-if (state !== 'PLAYING' || coldTouchTimer > 0.6) return;
+if (state !== 'PLAYING' || coldTouchTimer > 0.5) return;
 if (lingeringMarks.length > 0) {
 lingeringMarks.shift();
 sfxClick();
-triggerFlash('WIPED FROST HANDPRINT OFF COUNTER', '#74b9ff');
-} else if (coolerFog > 0.15) {
-coolerFog = Math.max(0, coolerFog - 0.45);
+triggerFlash('WIPED HANDPRINT OFF DESK', '#74b9ff');
+} else if (coolerFog > 0.12) {
+coolerFog = Math.max(0, coolerFog - 0.5);
 sfxClick();
-triggerFlash('WIPED COOLER GLASS CLEAR!', '#74b9ff');
+triggerFlash('WIPED REFLECTION GLASS', '#74b9ff');
 } else if (customer && customer.state === 'WAITING' && !customer.isAnomaly) {
 cash += 1;
 sfxClick();
-triggerFlash('TIDIED COUNTER (+$1 TIP)', '#55efc4');
+triggerFlash('+$1 TIP', '#55efc4');
 }
 });
 bindTap(btnStart, resetGame);
@@ -982,7 +1107,7 @@ bindTap(btnCloseShop, closeShop);
 var lastTime = performance.now();
 function update(dt) {
 if (state === 'MENU') {
-menuVisitor.swayPhase += dt * 2.1;
+menuVisitor.swayPhase += dt * 2.5;
 menuVisitor.glitchTimer += dt;
 if (menuVisitor.glitchTimer > 2.2) {
 menuVisitor.isGlitching = true;
@@ -993,13 +1118,20 @@ menuVisitor.glitchTimer = 0;
 }
 return;
 }
-if (state !== 'PLAYING') return;
-gameTimeMinutes += dt * (difficulty === 'TERRIFYING' ? 1.45 : 1.6);
-if (gameTimeMinutes >= 360) {
-endGame(true, 'You survived the entire midnight shift!');
+if (state === 'DYING') {
+deathTimer += dt;
+if (deathTimer >= deathDuration) {
+endGame(false, deathReasonText);
+}
 return;
 }
-shutterY += (shutterTarget - shutterY) * Math.min(1, dt * 14);
+if (state !== 'PLAYING') return;
+gameTimeMinutes += dt * 1.6;
+if (gameTimeMinutes >= 360) {
+endGame(true, 'You survived the shift until 06:00 AM!');
+return;
+}
+shutterY += (shutterTarget - shutterY) * Math.min(1, dt * 15);
 if (flashTimer > 0) flashTimer -= dt;
 if (powerOutageTimer > 0) powerOutageTimer -= dt;
 if (coldTouchTimer > 0) coldTouchTimer -= dt;
@@ -1007,35 +1139,41 @@ if (terrorPulseTimer > 0) terrorPulseTimer -= dt;
 if (counterHandTimer > 0) counterHandTimer -= dt;
 if (clockGlitchTimer > 0) clockGlitchTimer -= dt;
 if (staticBurstTimer > 0) staticBurstTimer -= dt;
-// Dynamic red dread vignette when focus drops or an impostor reaches out
-var urgency = 0;
-if (focus < 45) urgency += ((45 - focus) / 45) * 0.55;
-if (customer && customer.isAnomaly && customer.reachProgress > 0) urgency += customer.reachProgress * 0.45;
-if (difficulty === 'TERRIFYING' && powerOutageTimer > 0) urgency += 0.25;
-vignetteEl.style.opacity = Math.min(0.9, urgency).toFixed(2);
+// Gentle sensor drain only in harder modes (zero drain in Balanced)
+if (viewMode !== 'NORMAL' && difficulty !== 'BALANCED') {
+var sensorDrain = (difficulty === 'TERRIFYING') ? 1.3 : (difficulty === 'NIGHTMARE' ? 1.0 : 0.7);
+focus -= dt * sensorDrain;
+if (focus <= 0) {
+focus = 0;
+startDeathSequence('Your mind fractured staring into the static.', '#2f3542');
+return;
+}
+}
+// Dynamic dread vignette
+var urgency = (difficulty === 'BALANCED') ? 0.14 : 0.25;
+if (focus < 60) urgency += ((60 - focus) / 60) * 0.42;
+if (customer && customer.isAnomaly && customer.reachProgress > 0) urgency += customer.reachProgress * 0.32;
+if (powerOutageTimer > 0) urgency += 0.22;
+vignetteEl.style.opacity = Math.min(0.92, urgency).toFixed(2);
 if (mimicVoiceTimer > 0) {
 mimicVoiceTimer -= dt;
 if (mimicVoiceTimer <= 0) {
 sfxCash();
-triggerFlash('...A REGISTER DING ECHOED BEHIND THE STEEL GATE', '#ff6b81');
+triggerFlash('...IT MIMICKED YOUR REGISTER BEHIND THE GATE', '#ff6b81');
 }
 }
 if (!upgrades.autoWiper.bought) {
-coolerFog = Math.min(0.9, coolerFog + dt * (difficulty === 'TERRIFYING' ? 0.032 : 0.025));
+coolerFog = Math.min(0.88, coolerFog + dt * 0.032);
 } else {
 coolerFog = 0;
 }
 if (radioOn) {
-focus = Math.min(100, focus + dt * 1.7);
+focus = Math.min(100, focus + dt * 1.4);
 radioBeatTimer += dt;
-if (radioBeatTimer > 1.35) {
+if (radioBeatTimer > 1.2) {
 radioBeatTimer = 0;
-if (difficulty !== 'CHILL' && Math.random() < 0.32) {
-playTone(135, 'sawtooth', 0.32, 0.04);
-} else {
-var notes = [330, 392, 440, 493.88, 587.33];
-playTone(notes[Math.floor(Math.random() * notes.length)], 'sine', 0.35, 0.025);
-}
+playTone(293.66, 'sine', 0.35, 0.025);
+setTimeout(function() { playTone(349.23, 'sine', 0.35, 0.025); }, 300);
 }
 }
 if (!customer) {
@@ -1044,14 +1182,14 @@ if (nextSpawnTimer <= 0) {
 spawnCustomer();
 }
 } else {
-customer.swayPhase += dt * (difficulty === 'TERRIFYING' ? 2.8 : 2.2);
+customer.swayPhase += dt * 2.5;
 if (customer.anomalyType === 'SHADOW_LAG') {
-customer.shadowPhase += (customer.swayPhase - 2.2 - customer.shadowPhase) * dt * 2.2;
+customer.shadowPhase += (customer.swayPhase - 2.3 - customer.shadowPhase) * dt * 2.2;
 } else {
 customer.shadowPhase = customer.swayPhase;
 }
 if (customer.state === 'ENTERING') {
-customer.x += (customer.targetX - customer.x) * Math.min(1, dt * 3.8);
+customer.x += (customer.targetX - customer.x) * Math.min(1, dt * 4.5);
 if (Math.abs(customer.x - customer.targetX) < 0.01) {
 customer.x = customer.targetX;
 customer.state = 'WAITING';
@@ -1061,9 +1199,9 @@ if (shutterStruggle <= 0) {
 var drainRate = radioOn ? 0.68 : 1.0;
 customer.patience -= dt * drainRate;
 }
-if (customer.isAnomaly && difficulty !== 'CHILL' && customer.patience < customer.maxPatience * 0.45) {
-customer.reachProgress = Math.min(1, 1 - (customer.patience / (customer.maxPatience * 0.45)));
-if (difficulty === 'TERRIFYING' && !customer.lungedCloser && customer.patience < customer.maxPatience * 0.3) {
+if (customer.isAnomaly && customer.patience < customer.maxPatience * 0.35) {
+customer.reachProgress = Math.min(1, 1 - (customer.patience / (customer.maxPatience * 0.35)));
+if (!customer.lungedCloser && customer.patience < customer.maxPatience * 0.22) {
 customer.lungedCloser = true;
 customer.heightScale = Math.min(1.22, customer.heightScale + 0.12);
 sfxDreadSting();
@@ -1073,36 +1211,38 @@ if (customer.patience <= 0) {
 shutterStruggle = 0;
 updateToolButtons();
 if (customer.isAnomaly) {
+var kCol = customer.shirt;
 customer.state = 'LEAVING';
 customer.targetX = 1.25;
-triggerColdTouch('TOO SLOW! IT REACHED ACROSS THE DESK!');
-if (state === 'ENDED') return;
+triggerColdTouch('TOO SLOW! IT LUNGED OVER THE DESK!', kCol);
+if (state === 'DYING' || state === 'ENDED') return;
 } else {
 streak = 0;
-focus -= 12;
-triggerFlash('CUSTOMER LEFT WAITING (-12 FOCUS)', '#ffeaa7');
+focus -= 14;
+triggerFlash('VISITOR LEFT (-14 SANITY)', '#ffeaa7');
 customer.state = 'LEAVING';
 customer.targetX = 1.25;
 if (focus <= 0) {
-endGame(false, 'You ran out of focus during the night shift.');
+focus = 0;
+startDeathSequence('Exhaustion and panic overwhelmed you in the dark.', '#2f3542');
 return;
 }
 }
 }
 } else if (customer.state === 'LEAVING') {
-customer.x += (customer.targetX - customer.x) * Math.min(1, dt * 3.5);
+customer.x += (customer.targetX - customer.x) * Math.min(1, dt * 4.0);
 if (customer.x > 1.2) {
 customer = null;
-nextSpawnTimer = (difficulty === 'TERRIFYING') ? 0.85 + Math.random() * 0.8 : 1.1 + Math.random() * 1.1;
+nextSpawnTimer = 0.9 + Math.random() * 0.8;
 }
 }
 }
 var displayMins = gameTimeMinutes;
 if (clockGlitchTimer > 0) {
-displayMins = 259 - Math.floor((3.8 - clockGlitchTimer) * 5);
-clockEl.style.color = '#ff4757';
+displayMins = 259 - Math.floor((3.0 - clockGlitchTimer) * 5);
+clockEl.style.color = '#ff002b';
 } else {
-clockEl.style.color = '#74b9ff';
+clockEl.style.color = '#ff6b81';
 }
 var hrs = Math.floor(displayMins / 60);
 var mins = Math.floor(displayMins % 60);
@@ -1110,7 +1250,7 @@ clockEl.textContent = '0' + hrs + ':' + (mins < 10 ? '0' : '') + mins + ' AM';
 cashEl.textContent = '$' + cash;
 streakEl.textContent = 'STREAK: ' + streak;
 sanityBar.style.width = Math.max(0, focus) + '%';
-sanityBar.style.background = focus > 50 ? '#55efc4' : focus > 25 ? '#ffeaa7' : '#ff4757';
+sanityBar.style.background = focus > 55 ? '#55efc4' : focus > 28 ? '#ffeaa7' : '#ff4757';
 }
 function drawRoundedRect(x, y, w, h, r) {
 ctx.beginPath();
@@ -1134,6 +1274,48 @@ ctx.fill();
 }
 ctx.restore();
 }
+function drawTrueHorrorFace(cx, cy, scale) {
+ctx.save();
+ctx.translate(cx, cy);
+ctx.scale(scale, scale);
+ctx.fillStyle = '#dcdde1';
+ctx.beginPath();
+ctx.ellipse(0, 0, 32, 46, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#050505';
+ctx.beginPath();
+ctx.ellipse(-13, -10, 9, 12, -0.2, 0, Math.PI * 2);
+ctx.ellipse(13, -10, 9, 12, 0.2, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#ff002b';
+ctx.shadowColor = '#ff002b';
+ctx.shadowBlur = 14;
+ctx.beginPath();
+ctx.arc(-13, -9, 2.5, 0, Math.PI * 2);
+ctx.arc(13, -9, 2.5, 0, Math.PI * 2);
+ctx.fill();
+ctx.shadowBlur = 0;
+ctx.fillStyle = '#050505';
+ctx.beginPath();
+ctx.ellipse(0, 22, 16, 24, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#f5f6fa';
+for (var t = -12; t <= 12; t += 6) {
+ctx.beginPath();
+ctx.moveTo(t - 2, 1);
+ctx.lineTo(t + 2, 1);
+ctx.lineTo(t, 9);
+ctx.closePath();
+ctx.fill();
+ctx.beginPath();
+ctx.moveTo(t - 2, 43);
+ctx.lineTo(t + 2, 43);
+ctx.lineTo(t, 34);
+ctx.closePath();
+ctx.fill();
+}
+ctx.restore();
+}
 function drawCharacter(cx, baseY, scale, isReflection, mode, charObj) {
 if (!charObj) return;
 var isThermal = (mode === 'CCTV');
@@ -1141,7 +1323,7 @@ var isUv = (mode === 'UV');
 var sway = Math.sin(charObj.swayPhase) * 5;
 var shadowSway = Math.sin(charObj.shadowPhase) * 5;
 if (!isReflection && !isThermal) {
-ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
 ctx.beginPath();
 ctx.ellipse(cx + shadowSway * 2.5, baseY, 44 * scale, 12 * scale, 0, 0, Math.PI * 2);
 ctx.fill();
@@ -1150,25 +1332,25 @@ ctx.save();
 ctx.translate(cx + sway, baseY);
 ctx.scale(scale, scale);
 var bodyColor = charObj.shirt;
-var skinColor = '#f5cd79';
+var skinColor = '#f5f6fa';
 if (isThermal) {
 bodyColor = (charObj.anomalyType === 'COLD_THERMAL') ? '#0984e3' : '#ff9f43';
 skinColor = (charObj.anomalyType === 'COLD_THERMAL') ? '#74b9ff' : '#ffeaa7';
 } else if (isUv) {
-bodyColor = '#2c204d';
+bodyColor = '#1e1238';
 skinColor = '#6c5ce7';
 }
 if (isReflection) {
-ctx.globalAlpha = 0.28 * (1 - coolerFog);
+ctx.globalAlpha = 0.30 * (1 - coolerFog);
 }
 ctx.fillStyle = bodyColor;
 drawRoundedRect(-28, -135, 56, 95, 14);
 ctx.fill();
 if (isUv && charObj.anomalyType === 'UV_PRINTS' && !isReflection) {
-drawHandprint(-8, -95, 0.9, '#00cec9');
-drawHandprint(12, -72, 0.85, '#00cec9');
+drawHandprint(-8, -95, 0.95, '#ff002b');
+drawHandprint(12, -72, 0.9, '#00cec9');
 }
-var armLen = (charObj.anomalyType === 'LONG_ARMS') ? 132 : 78;
+var armLen = (charObj.anomalyType === 'LONG_ARMS') ? 136 : 78;
 ctx.strokeStyle = bodyColor;
 ctx.lineWidth = 13;
 ctx.lineCap = 'round';
@@ -1183,9 +1365,12 @@ ctx.stroke();
 ctx.save();
 ctx.translate(0, -158);
 if (charObj.anomalyType === 'TWITCH_HEAD') {
-var tilt = Math.sin(performance.now() * 0.014) > 0.72 ? 0.65 : 0;
+var tilt = Math.sin(performance.now() * 0.016) > 0.68 ? 0.72 : 0;
 ctx.rotate(tilt);
 }
+if (!isReflection && (charObj.isMenuGlitch || charObj.lungedCloser)) {
+drawTrueHorrorFace(0, 0, 0.65);
+} else {
 ctx.fillStyle = skinColor;
 ctx.beginPath();
 ctx.arc(0, 0, 23, 0, Math.PI * 2);
@@ -1193,67 +1378,128 @@ ctx.fill();
 if (!isReflection) {
 var eyeOffsetX = 0;
 var eyeOffsetY = 0;
-if (charObj.isAnomaly && difficulty !== 'CHILL' && (isThermal || isUv || charObj.lungedCloser)) {
-eyeOffsetY = 2.5;
+if (charObj.isAnomaly && (isThermal || isUv)) {
+eyeOffsetY = 2.8;
 } else if (!charObj.isAnomaly) {
 eyeOffsetX = Math.sin(charObj.swayPhase * 0.5) * 2.2;
 }
-if ((isThermal && charObj.anomalyType === 'GLOWING_EYES') || charObj.isMenuGlitch || (difficulty === 'TERRIFYING' && charObj.lungedCloser)) {
-ctx.fillStyle = '#ff2e4c';
-ctx.shadowColor = '#ff2e4c';
+if (isThermal && charObj.anomalyType === 'GLOWING_EYES') {
+ctx.fillStyle = '#ff002b';
+ctx.shadowColor = '#ff002b';
 ctx.shadowBlur = 12;
 } else {
-ctx.fillStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#2d3436');
+ctx.fillStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#1e272e');
 }
 ctx.beginPath();
 ctx.arc(-8 + eyeOffsetX, -3 + eyeOffsetY, 3.6, 0, Math.PI * 2);
 ctx.arc(8 + eyeOffsetX, -3 + eyeOffsetY, 3.6, 0, Math.PI * 2);
 ctx.fill();
 ctx.shadowBlur = 0;
-ctx.strokeStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#2d3436');
+ctx.strokeStyle = isThermal ? '#d63031' : (isUv ? '#a29bfe' : '#1e272e');
 ctx.lineWidth = 2.2;
 ctx.beginPath();
-if (charObj.isMenuGlitch || charObj.lungedCloser || (charObj.isAnomaly && (difficulty === 'NIGHTMARE' || difficulty === 'TERRIFYING') && (isThermal || isUv))) {
+if (charObj.isAnomaly && (isThermal || isUv)) {
 ctx.arc(0, 7, 7.5, 0, Math.PI * 2);
 } else {
 ctx.arc(0, 3, 6, 0.2, Math.PI - 0.2);
 }
 ctx.stroke();
 }
+}
 ctx.restore();
 ctx.restore();
 }
-function renderStoreScene(activeChar, activeMode, isMenuScene) {
-var isThermal = (activeMode === 'CCTV');
-var isUv = (activeMode === 'UV');
-if (!isMenuScene && focus < 40) {
-var wobble = Math.sin(performance.now() * 0.011) * ((40 - focus) * 0.14);
-ctx.translate(wobble, 0);
-}
-ctx.fillStyle = isThermal ? '#0b2622' : (isUv ? '#130b24' : '#171f29');
-ctx.fillRect(-10, 0, W + 20, H);
-var counterY = isMenuScene ? H * 0.54 : H * 0.66;
-var coolerX = W * 0.1;
-var coolerY = isMenuScene ? H * 0.14 : H * 0.20;
-var coolerW = W * 0.36;
-var coolerH = counterY - coolerY;
-ctx.fillStyle = isThermal ? '#103832' : (isUv ? '#1e1238' : '#223666');
-ctx.fillRect(coolerX, coolerY, coolerW, coolerH);
-ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#487eb0');
-ctx.lineWidth = 3;
-ctx.strokeRect(coolerX, coolerY, coolerW, coolerH);
+function drawBackgroundDetails(theme, coolerX, coolerY, coolerW, coolerH, isThermal, isUv) {
+if (bgTheme === 'STORE') {
+// Drink shelves & colorful bottles
 for (var i = 1; i <= 3; i++) {
 var sy = coolerY + (coolerH / 4) * i;
-ctx.strokeStyle = isThermal ? '#00b894' : (isUv ? '#6c5ce7' : '#40739e');
+ctx.strokeStyle = isThermal ? '#00b894' : (isUv ? '#6c5ce7' : '#34495e');
 ctx.beginPath();
 ctx.moveTo(coolerX + 6, sy);
 ctx.lineTo(coolerX + coolerW - 6, sy);
 ctx.stroke();
 for (var b = 0; b < 5; b++) {
-ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : (b % 2 === 0 ? '#00a8ff' : '#fbc531'));
+ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : (b % 2 === 0 ? '#1e90ff' : '#eccc68'));
 ctx.fillRect(coolerX + 14 + b * (coolerW / 6), sy - 15, 9, 14);
 }
 }
+} else if (bgTheme === 'SUBWAY') {
+// Subway station map & tiled glass panel
+ctx.strokeStyle = isThermal ? '#00b894' : (isUv ? '#6c5ce7' : '#2f3640');
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(coolerX + 15, coolerY + coolerH * 0.25);
+ctx.lineTo(coolerX + coolerW * 0.5, coolerY + coolerH * 0.5);
+ctx.lineTo(coolerX + coolerW - 15, coolerY + coolerH * 0.35);
+ctx.stroke();
+ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#ff4757');
+ctx.beginPath();
+ctx.moveTo(coolerX + 15, coolerY + coolerH * 0.7);
+ctx.lineTo(coolerX + coolerW - 15, coolerY + coolerH * 0.6);
+ctx.stroke();
+} else if (bgTheme === 'GAS') {
+// Highway road-trip snacks & oil cans
+for (var g = 1; g <= 3; g++) {
+var gy = coolerY + (coolerH / 4) * g;
+ctx.strokeStyle = isThermal ? '#00b894' : (isUv ? '#6c5ce7' : '#593e34');
+ctx.beginPath();
+ctx.moveTo(coolerX + 6, gy);
+ctx.lineTo(coolerX + coolerW - 6, gy);
+ctx.stroke();
+for (var c = 0; c < 4; c++) {
+ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : (c % 2 === 0 ? '#ff6b81' : '#ffa502'));
+ctx.fillRect(coolerX + 16 + c * (coolerW / 5), gy - 16, 13, 15);
+}
+}
+} else if (bgTheme === 'HOSPITAL') {
+// Medical cabinet shelves & green cross
+for (var h = 1; h <= 2; h++) {
+var hy = coolerY + (coolerH / 3) * h;
+ctx.strokeStyle = isThermal ? '#00b894' : (isUv ? '#6c5ce7' : '#2e5966');
+ctx.beginPath();
+ctx.moveTo(coolerX + 6, hy);
+ctx.lineTo(coolerX + coolerW - 6, hy);
+ctx.stroke();
+}
+ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#2ed573');
+var cx = coolerX + coolerW * 0.5;
+var cy = coolerY + coolerH * 0.22;
+ctx.fillRect(cx - 4, cy - 12, 8, 24);
+ctx.fillRect(cx - 12, cy - 4, 24, 8);
+}
+}
+function renderStoreScene(activeChar, activeMode, isMenuScene) {
+var isThermal = (activeMode === 'CCTV');
+var isUv = (activeMode === 'UV');
+var theme = THEMES[bgTheme];
+ctx.save();
+if (state === 'DYING') {
+var fallProgress = Math.min(1, deathTimer / 0.65);
+var easeFall = 1 - Math.pow(1 - fallProgress, 3);
+var dropY = easeFall * (H * 0.26);
+var tiltAngle = easeFall * 0.28;
+ctx.translate(W * 0.5, H * 0.5 + dropY);
+ctx.rotate(tiltAngle);
+ctx.translate(-W * 0.5, -H * 0.5);
+} else if (!isMenuScene && focus < 45) {
+var wobble = Math.sin(performance.now() * 0.013) * ((45 - focus) * 0.14);
+ctx.translate(wobble, 0);
+}
+ctx.fillStyle = isThermal ? '#071c19' : (isUv ? '#0d061a' : theme.wall);
+ctx.fillRect(-40, -40, W + 80, H + 80);
+var counterY = isMenuScene ? H * 0.50 : H * 0.66;
+// Reflection Glass / Cooler / Cabinet
+var coolerX = W * 0.1;
+var coolerY = isMenuScene ? H * 0.13 : H * 0.20;
+var coolerW = W * 0.36;
+var coolerH = counterY - coolerY;
+ctx.fillStyle = isThermal ? '#0c2b26' : (isUv ? '#160d2b' : theme.coolerBg);
+ctx.fillRect(coolerX, coolerY, coolerW, coolerH);
+ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : theme.coolerBorder);
+ctx.lineWidth = 3;
+ctx.strokeRect(coolerX, coolerY, coolerW, coolerH);
+drawBackgroundDetails(theme, coolerX, coolerY, coolerW, coolerH, isThermal, isUv);
 if (activeChar && activeChar.anomalyType !== 'NO_REFLECTION' && !isThermal && !activeChar.isMenuGlitch) {
 ctx.save();
 ctx.beginPath();
@@ -1263,23 +1509,35 @@ drawCharacter(W * activeChar.x - 42, counterY + 10, activeChar.heightScale * 0.9
 ctx.restore();
 }
 if (!isMenuScene && coolerFog > 0.05 && !isThermal) {
-ctx.fillStyle = 'rgba(200, 230, 255, ' + (coolerFog * 0.65) + ')';
+ctx.fillStyle = 'rgba(180, 200, 220, ' + (coolerFog * 0.62) + ')';
 ctx.fillRect(coolerX, coolerY, coolerW, coolerH);
 if (coolerFog > 0.35) {
 ctx.fillStyle = '#dfe6e9';
 ctx.font = 'bold 10px Courier New';
 ctx.textAlign = 'center';
-ctx.fillText('TAP TO WIPE FOG', coolerX + coolerW / 2, coolerY + coolerH / 2);
+ctx.fillText('TAP TO WIPE GLASS', coolerX + coolerW / 2, coolerY + coolerH / 2);
 }
 }
+// Window / Tunnel / Ward Glass
 var winX = W * 0.56;
 var winY = coolerY;
 var winW = W * 0.34;
-var winH = H * 0.28;
-ctx.fillStyle = '#080c12';
+var winH = H * 0.26;
+ctx.fillStyle = theme.winBg;
 ctx.fillRect(winX, winY, winW, winH);
-ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#485460');
+ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : theme.coolerBorder);
 ctx.strokeRect(winX, winY, winW, winH);
+// Extra environment detail inside window
+if (bgTheme === 'GAS' && !isThermal) {
+ctx.fillStyle = '#2f3542';
+ctx.fillRect(winX + winW * 0.65, winY + winH * 0.45, 22, winH * 0.55);
+} else if (bgTheme === 'SUBWAY' && !isThermal) {
+ctx.strokeStyle = '#1e272e';
+ctx.beginPath();
+ctx.moveTo(winX, winY + winH * 0.78);
+ctx.lineTo(winX + winW, winY + winH * 0.78);
+ctx.stroke();
+}
 if (!isMenuScene && activeChar && activeChar.anomalyType === 'WINDOW_TWIN' && activeChar.state === 'WAITING') {
 ctx.save();
 ctx.beginPath();
@@ -1288,25 +1546,27 @@ ctx.clip();
 drawCharacter(winX + winW * 0.52, winY + winH + 55, 0.72, false, activeMode, activeChar);
 ctx.restore();
 }
-ctx.strokeStyle = isUv ? '#a29bfe' : '#ff7675';
+// Neon Sign
+ctx.strokeStyle = isUv ? '#a29bfe' : theme.signColor;
 ctx.lineWidth = 2;
-ctx.strokeRect(winX + 12, winY + 14, 58, 22);
-ctx.fillStyle = isUv ? '#dcd6ff' : '#fab1a0';
-ctx.font = 'bold 11px Courier New';
+ctx.strokeRect(winX + 10, winY + 12, 68, 22);
+ctx.fillStyle = isUv ? '#dcd6ff' : theme.signColor;
+ctx.font = 'bold 10.5px Courier New';
 ctx.textAlign = 'center';
-ctx.fillText('OPEN 24H', winX + 41, winY + 29);
-if (activeChar) {
+ctx.fillText(theme.signText, winX + 44, winY + 27);
+// Visitor
+if (activeChar && state !== 'DYING') {
 drawCharacter(W * activeChar.x, counterY + 16, activeChar.heightScale, false, activeMode, activeChar);
 if (!isMenuScene && activeChar.state === 'WAITING' && shutterY < 0.3) {
 var bx = W * activeChar.x;
 var by = counterY - 192 * activeChar.heightScale;
-ctx.fillStyle = isThermal ? '#004d40' : (isUv ? '#2c204d' : '#26303d');
-ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#74b9ff');
+ctx.fillStyle = isThermal ? '#00382e' : (isUv ? '#2c1454' : '#141821');
+ctx.strokeStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#57606f');
 ctx.lineWidth = 2;
-drawRoundedRect(bx - 76, by - 26, 152, 32, 8);
+drawRoundedRect(bx - 76, by - 26, 152, 32, 6);
 ctx.fill();
 ctx.stroke();
-ctx.fillStyle = isThermal ? '#55efc4' : '#f5f6fa';
+ctx.fillStyle = isThermal ? '#55efc4' : '#f1f2f6';
 ctx.font = 'bold 12px Courier New';
 ctx.textAlign = 'center';
 ctx.fillText(activeChar.order, bx, by - 6);
@@ -1315,11 +1575,12 @@ ctx.fillStyle = pRatio > 0.35 ? '#74b9ff' : '#ff4757';
 ctx.fillRect(bx - 70, by + 1, 140 * pRatio, 3);
 }
 }
+// Security Shutter
 if (!isMenuScene && shutterY > 0.01) {
 var sHeight = counterY * shutterY;
-ctx.fillStyle = upgrades.reinforcedGate.bought ? '#2c3e50' : '#353b48';
+ctx.fillStyle = upgrades.reinforcedGate.bought ? '#1e272e' : '#2f3542';
 ctx.fillRect(0, 0, W, sHeight);
-ctx.strokeStyle = '#1e272e';
+ctx.strokeStyle = '#0c0f14';
 ctx.lineWidth = 3;
 for (var y = 16; y < sHeight; y += 22) {
 ctx.beginPath();
@@ -1327,10 +1588,10 @@ ctx.moveTo(0, y);
 ctx.lineTo(W, y);
 ctx.stroke();
 }
-ctx.fillStyle = shutterStruggle > 0 ? '#ff4757' : (upgrades.reinforcedGate.bought ? '#55efc4' : '#fbc531');
+ctx.fillStyle = shutterStruggle > 0 ? '#ff002b' : (upgrades.reinforcedGate.bought ? '#55efc4' : '#eccc68');
 ctx.fillRect(0, sHeight - 10, W, 10);
 if (shutterStruggle > 0) {
-ctx.fillStyle = '#dfe6e9';
+ctx.fillStyle = '#dcdde1';
 for (var fg = -2; fg <= 2; fg++) {
 ctx.beginPath();
 ctx.arc(W * 0.5 + fg * 16, sHeight + 3, 5.5, 0, Math.PI * 2);
@@ -1338,12 +1599,13 @@ ctx.fill();
 }
 }
 }
-ctx.fillStyle = isThermal ? '#0e332d' : (isUv ? '#1b1133' : '#26303d');
-ctx.fillRect(0, counterY, W, H - counterY);
-ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : '#576574');
-ctx.fillRect(0, counterY, W, 8);
-if (!isMenuScene && activeChar && activeChar.reachProgress > 0 && shutterY < 0.3) {
-ctx.strokeStyle = '#dfe6e9';
+// Front Counter / Desk
+ctx.fillStyle = isThermal ? '#0b2622' : (isUv ? '#140b26' : theme.counterBody);
+ctx.fillRect(-40, counterY, W + 80, H - counterY + 80);
+ctx.fillStyle = isThermal ? '#55efc4' : (isUv ? '#a29bfe' : theme.counterTop);
+ctx.fillRect(-40, counterY, W + 80, 8);
+if (!isMenuScene && activeChar && activeChar.reachProgress > 0 && shutterY < 0.3 && state !== 'DYING') {
+ctx.strokeStyle = '#dcdde1';
 ctx.lineWidth = 14;
 ctx.lineCap = 'round';
 ctx.beginPath();
@@ -1352,7 +1614,7 @@ ctx.lineTo(W * activeChar.x + 35, counterY + activeChar.reachProgress * 58);
 ctx.stroke();
 }
 if (!isMenuScene && counterHandTimer > 0) {
-ctx.fillStyle = '#dfe6e9';
+ctx.fillStyle = '#dcdde1';
 for (var ch = 0; ch < 4; ch++) {
 drawRoundedRect(W * 0.22 + ch * 11, counterY - 4, 7, 19, 3);
 ctx.fill();
@@ -1363,39 +1625,39 @@ for (var lm = 0; lm < lingeringMarks.length; lm++) {
 drawHandprint(lingeringMarks[lm].x, counterY + 34, lingeringMarks[lm].alpha, isUv ? '#00cec9' : '#74b9ff');
 }
 }
-ctx.fillStyle = isThermal ? '#14473f' : '#353b48';
+// Register / Terminal
+ctx.fillStyle = isThermal ? '#103832' : '#2f3542';
 ctx.fillRect(W * 0.72, counterY - 36, 66, 36);
 ctx.fillStyle = '#55efc4';
 ctx.fillRect(W * 0.74, counterY - 30, 42, 12);
 if (upgrades.coffeeMachine.bought) {
-ctx.fillStyle = '#d63031';
+ctx.fillStyle = '#b3001b';
 ctx.fillRect(W * 0.14, counterY - 34, 34, 34);
 ctx.fillStyle = '#ffeaa7';
 ctx.fillRect(W * 0.18, counterY - 24, 18, 12);
 }
 if (radioOn && !isMenuScene) {
-ctx.fillStyle = '#e17055';
+ctx.fillStyle = '#c23616';
 ctx.fillRect(W * 0.28, counterY - 22, 36, 22);
 ctx.fillStyle = '#ffeaa7';
 ctx.font = 'bold 11px Courier New';
-ctx.fillText('♪ ♫', W * 0.32, counterY - 28 - Math.sin(performance.now() * 0.008) * 4);
+ctx.fillText('~ ~', W * 0.32, counterY - 28 - Math.sin(performance.now() * 0.008) * 4);
 }
-if (!isMenuScene && powerOutageTimer > 0 && activeMode === 'NORMAL') {
-ctx.fillStyle = 'rgba(4, 6, 11, 0.9)';
+if (!isMenuScene && powerOutageTimer > 0 && activeMode === 'NORMAL' && state !== 'DYING') {
+ctx.fillStyle = 'rgba(2, 3, 5, 0.90)';
 ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = '#ff6b81';
+ctx.fillStyle = '#ffeaa7';
 ctx.font = 'bold 13px Courier New';
 ctx.textAlign = 'center';
-ctx.fillText('BLACKOUT! USE THERMAL OR UV!', W / 2, H * 0.14);
+ctx.fillText('POWER OUT // USE THERMAL OR UV', W / 2, H * 0.14);
 }
-// Static burst overlay in Terrifying mode
 if (!isMenuScene && staticBurstTimer > 0) {
-for (var st = 0; st < 38; st++) {
-ctx.fillStyle = (st % 2 === 0) ? 'rgba(255,255,255,0.14)' : 'rgba(255,46,76,0.14)';
-ctx.fillRect(Math.random() * W, Math.random() * H, 40 + Math.random() * 90, 2);
+for (var st = 0; st < 35; st++) {
+ctx.fillStyle = 'rgba(255,255,255,0.14)';
+ctx.fillRect(Math.random() * W, Math.random() * H, 45 + Math.random() * 95, 2);
 }
 }
-if (isThermal) {
+if (isThermal && state !== 'DYING') {
 ctx.fillStyle = 'rgba(85, 239, 196, 0.04)';
 for (var sy2 = 0; sy2 < H; sy2 += 4) {
 ctx.fillRect(0, sy2, W, 2);
@@ -1403,20 +1665,66 @@ ctx.fillRect(0, sy2, W, 2);
 ctx.fillStyle = '#55efc4';
 ctx.font = 'bold 13px Courier New';
 ctx.textAlign = 'left';
-ctx.fillText('● THERMAL SENSOR ACTIVE', 14, 62);
-} else if (isUv) {
-ctx.fillStyle = 'rgba(162, 155, 254, 0.07)';
+ctx.fillText('● THERMAL CAM', 14, 62);
+} else if (isUv && state !== 'DYING') {
+ctx.fillStyle = 'rgba(162, 155, 254, 0.08)';
 ctx.fillRect(0, 0, W, H);
 ctx.fillStyle = '#dcd6ff';
 ctx.font = 'bold 13px Courier New';
 ctx.textAlign = 'left';
-ctx.fillText('● UV BLACKLIGHT ACTIVE', 14, 62);
+ctx.fillText('● UV BLACKLIGHT', 14, 62);
 }
-if (!isMenuScene && flashTimer > 0) {
+if (!isMenuScene && flashTimer > 0 && state !== 'DYING') {
 ctx.fillStyle = flashColor;
 ctx.font = 'bold 12px Courier New';
 ctx.textAlign = 'center';
 ctx.fillText(flashMessage, W / 2, H * 0.16);
+}
+ctx.restore();
+// Violent Death Overlay
+if (state === 'DYING') {
+var darkAlpha = Math.min(0.75, deathTimer * 0.45);
+ctx.fillStyle = 'rgba(25, 0, 4, ' + darkAlpha + ')';
+ctx.fillRect(0, 0, W, H);
+if (deathTimer > 0.35) {
+var lunge = Math.min(1, (deathTimer - 0.35) / 0.3);
+var loomScale = 1.6 + lunge * 1.4;
+var loomY = H * 0.56 + (1 - lunge) * 140;
+ctx.fillStyle = killerShirt;
+drawRoundedRect(W * 0.5 - 95 * loomScale * 0.5, loomY + 40, 95 * loomScale, 260, 24);
+ctx.fill();
+ctx.strokeStyle = '#dcdde1';
+ctx.lineWidth = 18;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.moveTo(W * 0.5 - 80, loomY + 70);
+ctx.lineTo(W * 0.22, H * 0.72);
+ctx.moveTo(W * 0.5 + 80, loomY + 70);
+ctx.lineTo(W * 0.78, H * 0.72);
+ctx.stroke();
+var jitterX = (Math.random() - 0.5) * 10;
+var jitterY = (Math.random() - 0.5) * 10;
+drawTrueHorrorFace(W * 0.5 + jitterX, loomY + jitterY, loomScale);
+}
+for (var bs = 0; bs < bloodSplatters.length; bs++) {
+var sp = bloodSplatters[bs];
+if (deathTimer >= sp.delay) {
+var dripProg = Math.min(1, (deathTimer - sp.delay) * 0.8);
+ctx.save();
+ctx.globalAlpha = sp.alpha;
+ctx.fillStyle = '#8a0303';
+ctx.beginPath();
+ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.moveTo(sp.x - sp.r * 0.25, sp.y);
+ctx.lineTo(sp.x + sp.r * 0.25, sp.y);
+ctx.lineTo(sp.x, sp.y + sp.r + sp.dripLen * dripProg);
+ctx.closePath();
+ctx.fill();
+ctx.restore();
+}
+}
 }
 }
 function render() {
